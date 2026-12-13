@@ -194,28 +194,36 @@ setMotion(motionOn);
 //     They bounce off the section edges AND off text boxes, so they
 //     never sit on top of content. Slow on purpose.
 // =========================================================
+const AVOID_PAGE = "[data-field], h1, h2, h3, h4, p, li, dt, dd, figure, img, blockquote, table, .shot, .stats-row, .quote, .note, .facts, .nextnav, .btn, .step__num, .rz-num, .kiosk, .motion-toggle";
 document.querySelectorAll("[data-bits]").forEach((section) => {
-  const SPEED = section.dataset.bitsCount ? [16, 32] : [10, 22];   // px per second (min, max)
-  const fixed = parseInt(section.dataset.bitsCount, 10);      // side columns ask for a set number
-  const COUNT = () => fixed || Math.max(6, Math.round((section.clientWidth * section.clientHeight) / 70000));
+  const page = section.hasAttribute("data-bits-page");             // one layer behind a whole page
+  const host = page ? section.parentElement : section;            // the area whose content we avoid
+  const SPEED = page ? [14, 28] : section.dataset.bitsCount ? [16, 32] : [10, 22];   // px per second
+  const fixed = parseInt(section.dataset.bitsCount, 10);
+  const COUNT = () => fixed || (page
+    ? Math.min(30, Math.max(8, Math.round((W * H) / 150000)))
+    : Math.max(6, Math.round((W * H) / 70000)));
   let obstacles = [], W = 0, H = 0;
   const bits = [];
 
   function measure() {
     const r = section.getBoundingClientRect();
     W = section.clientWidth; H = section.clientHeight;
-    obstacles = [...section.querySelectorAll(".block, .motion-toggle")].map((el) => {
-      const b = el.getBoundingClientRect();
-      return { l: b.left - r.left - 6, t: b.top - r.top - 6, r: b.right - r.left + 6, b: b.bottom - r.top + 6 };
-    });
+    const pad = page ? 14 : 6;
+    obstacles = [...host.querySelectorAll(page ? AVOID_PAGE : ".block, .motion-toggle")]
+      .filter((el) => !section.contains(el))
+      .map((el) => el.getBoundingClientRect())
+      .filter((b) => b.width && b.height)
+      .map((b) => ({ l: b.left - r.left - pad, t: b.top - r.top - pad, r: b.right - r.left + pad, b: b.bottom - r.top + pad }));
   }
   const hits = (x, y, s) => obstacles.some((o) => x < o.r && x + s > o.l && y < o.b && y + s > o.t);
 
   function place(bit) {
-    for (let tries = 0; tries < 60; tries++) {
+    for (let tries = 0; tries < 120; tries++) {
       const x = Math.random() * (W - bit.s), y = Math.random() * (H - bit.s);
-      if (!hits(x, y, bit.s)) { bit.x = x; bit.y = y; return true; }
+      if (!hits(x, y, bit.s)) { bit.x = x; bit.y = y; bit.el.hidden = false; return true; }
     }
+    bit.el.hidden = true;                                            // no room right now: hide, never overlap
     return false;
   }
   function make() {
@@ -233,8 +241,10 @@ document.querySelectorAll("[data-bits]").forEach((section) => {
   const draw = (b) => { b.el.style.transform = `translate(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px)`; };
   function layout() {
     measure();
-    while (bits.length < COUNT()) { const n = bits.length; make(); if (bits.length === n) break; }
-    bits.forEach((b) => { if (b.x + b.s > W || b.y + b.s > H || hits(b.x, b.y, b.s)) place(b); draw(b); });
+    if (!W || !H) return;                                            // hidden (e.g. on phones)
+    let guard = 0;
+    while (bits.length < COUNT() && guard++ < 80) make();
+    bits.forEach((b) => { if (b.el.hidden || b.x + b.s > W || b.y + b.s > H || hits(b.x, b.y, b.s)) place(b); draw(b); });
   }
 
   let last = 0, visible = true;
@@ -242,7 +252,8 @@ document.querySelectorAll("[data-bits]").forEach((section) => {
     const dt = Math.min(0.05, (ts - (last || ts)) / 1000); last = ts;
     if (motionOn && visible) {
       for (const b of bits) {
-        let nx = b.x + b.vx * dt;                                   // move on x; bounce off walls and text boxes
+        if (b.el.hidden) continue;
+        let nx = b.x + b.vx * dt;                                   // move on x; bounce off walls and text
         if (nx < 0 || nx + b.s > W || hits(nx, b.y, b.s)) { b.vx *= -1; nx = b.x; }
         let ny = b.y + b.vy * dt;                                   // then y
         if (ny < 0 || ny + b.s > H || hits(nx, ny, b.s)) { b.vy *= -1; ny = b.y; }
@@ -252,7 +263,9 @@ document.querySelectorAll("[data-bits]").forEach((section) => {
     requestAnimationFrame(step);
   }
   new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(section);
-  let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(layout, 150); });
+  let rt; const relayout = () => { clearTimeout(rt); rt = setTimeout(layout, 150); };
+  window.addEventListener("resize", relayout);
+  if (page && "ResizeObserver" in window) new ResizeObserver(relayout).observe(host);   // images loading, etc.
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { layout(); requestAnimationFrame(step); });
 });
 

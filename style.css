@@ -557,3 +557,38 @@ a { color: inherit; }
   .skills--rz dd { font-size: 9.5pt; }
   .tick::before, .rz-num small::before { width: 6pt; height: 6pt; }
 }
+
+/* page-wide layer of bouncing squares (case studies + resume):
+   they roam the side margins and empty columns, bouncing off every bit of text */
+main:has(> .bits-layer) { position: relative; }
+.bits-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.bits-layer .bit { opacity: .55; }
+main:has(> .bits-layer) > :not(.bits-layer) { position: relative; z-index: 1; }
+@media (max-width: 700px) { .bits-layer { display: none; } }
+@media print { .bits-layer { display: none !important; } }
+
+/* ---- kiosk layout diagram (drawn in CSS, no image needed) ---- */
+.kiosk { display: grid; grid-template-columns: 1fr 1.6fr; align-items: start; gap: 14px; background: var(--night); padding: 14px; border: 2px solid var(--blue); font-family: var(--pixel); color: #fff; }
+.kiosk__screen { aspect-ratio: 16 / 9; background: #111018; border: 1px solid #2b2840; position: relative; overflow: hidden; }
+.kiosk__screen--attract { display: grid; place-content: center; text-align: center; gap: 10px; }
+.kiosk__title { margin: 0; font-size: clamp(11px, 1.6vw, 20px); line-height: 1.15; letter-spacing: .04em; color: #fff; }
+.kiosk__cta { margin: 0; font-size: clamp(7px, .8vw, 10px); color: var(--mint); animation: kblink 1.4s steps(1) infinite; }
+@keyframes kblink { 50% { opacity: 0; } }
+html.motion-off .kiosk__cta { animation: none; }
+.kiosk__screen--dossier { display: grid; grid-template-columns: 26% 34% 1fr; }
+.kiosk__side { background: #1b1a26; padding: 8% 8%; display: flex; flex-direction: column; gap: 6%; }
+.kiosk__label { margin: 0 0 4%; font-size: clamp(6px, .7vw, 9px); color: var(--blue-light); }
+.kiosk__btn { display: block; border: 1px solid #3c3a52; padding: 6% 6%; font-size: clamp(6px, .7vw, 9px); color: #cfcde0; }
+.kiosk__btn.is-on { background: var(--blue); border-color: var(--blue); color: #fff; }
+.kiosk__btn--home { margin-top: auto; border-color: var(--mint); color: var(--mint); }
+.kiosk__file { background: rgba(60, 58, 82, .45); padding: 8% 8%; }
+.kiosk__name { margin: 0 0 8%; font-size: clamp(8px, 1vw, 13px); color: #fff; }
+.kiosk__data { margin: 0; font-size: clamp(6px, .65vw, 9px); line-height: 1.7; color: var(--mint); }
+.kiosk__hero { background: repeating-linear-gradient(45deg, #1d1b2b 0 6px, #15141f 6px 12px); display: grid; place-content: center; }
+.kiosk__hero span { font-size: clamp(6px, .7vw, 9px); color: #6e6a8c; }
+@media (max-width: 700px) { .kiosk { grid-template-columns: 1fr; } }
+/* the thumbnail version on the Work grid fills the card frame */
+.sel > .kiosk--thumb { position: absolute; inset: 0; display: block; padding: 0; border: 0; }
+.kiosk--thumb .kiosk__screen { aspect-ratio: auto; height: 100%; border: 0; }
+.kiosk--thumb .kiosk__label, .kiosk--thumb .kiosk__btn, .kiosk--thumb .kiosk__data { font-size: 10px; }
+.kiosk--thumb .kiosk__name { font-size: 13px; }

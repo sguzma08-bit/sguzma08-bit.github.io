@@ -34,3 +34,8 @@ Put new images at the top level too, and reference them by name, e.g. <img src="
 - **Games:** embed itch.io widgets or YouTube trailers in the case study (see the comment in the template). Unity WebGL builds can also go in a folder in this repo.
 
 Tip: export images as `.jpg`/`.webp` around 1600px wide so the site stays fast.
+- case-vr.html
+- case-kiosk.html
+- vr-medbay-scene.jpg
+- vr-task-hierarchy.jpg
+- vr-hand-grab-pose.jpg

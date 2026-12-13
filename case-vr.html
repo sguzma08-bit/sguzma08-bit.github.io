@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VR Medical Training (Horror) — Sage Guzman</title>
+  <meta name="description" content="Unity VR training for Meta Quest: a guided, hands-on medical procedure wrapped in a survival-horror atmosphere." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Silkscreen&family=DotGothic16&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=12" />
+</head>
+<body>
+  <header class="top">
+    <a class="top__name" href="index.html">sageguzman</a>
+    <nav class="top__nav" aria-label="Main">
+      <a href="index.html#work">Work</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+      <a href="resume.html">Resume</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="cs-hero field" data-field>
+      <a class="block block--back" href="index.html#work">← BACK TO WORK</a>
+      <div class="block block--title corner-br">
+        <p class="pixel tick" style="margin:0 0 10px">#GAME.01 · VR · META QUEST</p>
+        <h1 class="giant giant--sm">VR MED<br />TRAINING.</h1>
+      </div>
+      <div class="block block--sum corner-tl">
+        <p>A hand-tracked VR training for Meta Quest that teaches a short medical procedure step by step: unlock the med bay, gather and combine herbs, and treat a patient. It's wrapped in a survival-horror atmosphere that rewards finishing the task. I designed the training flow and in-headset UI, and built the interactions in Unity.</p>
+        <dl class="facts">
+          <div><dt>Role</dt><dd>Designer &amp; developer (solo)</dd></div>
+          <div><dt>Platform</dt><dd>Meta Quest · hand tracking</dd></div>
+          <div><dt>Built with</dt><dd>Unity 6, Meta XR SDK, C#</dd></div>
+          <div><dt>Timeline</dt><dd>Fall 2026</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="cs wrap">
+          <figure class="shot "><div class="sel sel--on sel--img"><span class="sel__tag">scene</span><img src="vr-medbay-scene.jpg" alt="Unity scene view of the medical bay with the green herb pot and a healing spray" loading="lazy" /></div><figcaption>The med bay in Unity: the green herb station, with the healing spray on the left</figcaption></figure>
+      <section class="step">
+        <div class="step__side"><p class="step__num">01<small>CONCEPT</small></p></div>
+        <div>
+          <h2>Training that people actually finish</h2>
+          <p>Procedural training is easy to zone out of. I wanted to test whether a <strong>clear, guided task flow</strong> could carry someone through a procedure in VR, and whether atmosphere (sound, light, tension) keeps them engaged without getting in the way of learning.</p>
+          <ul class="cs-list"><li><strong>Hands, not controllers:</strong> everything is poke, grab and spray with tracked hands, so there are no buttons to learn.</li><li><strong>One step at a time:</strong> a floating prompt panel shows the current step.</li><li><strong>Fear as feedback:</strong> tension rises while the patient is unstable and releases when you succeed.</li></ul>
+        </div>
+      </section>
+      <section class="step">
+        <div class="step__side"><p class="step__num">02<small>FLOW</small></p></div>
+        <div>
+          <h2>Seven tasks, each built the same way</h2>
+          <p>Every step lives under <em>Tasks</em> in the scene as its own object, and finishing one fires a Unity Event that starts the next. That made the flow easy to reorder and test.</p>
+          <ul class="cs-list"><li><strong>01</strong> Onboarding: poke the panel to start</li><li><strong>02</strong> Unlock the med-bay door on an intercom keypad (beeps for granted or denied)</li><li><strong>03–04</strong> Grab a green herb and a red herb</li><li><strong>05</strong> Combine them at the mix station</li><li><strong>06</strong> Pick up the first-aid spray</li><li><strong>07</strong> Treat the patient until the monitor reads STABILIZED</li></ul>
+          <figure class="shot "><div class="sel sel--on sel--img"><img src="vr-task-hierarchy.jpg" alt="Unity hierarchy listing the training tasks from onboarding to grabbing herbs" loading="lazy" /></div><figcaption>The task structure in Unity: one object per training step</figcaption></figure>
+        </div>
+      </section>
+      <section class="step">
+        <div class="step__side"><p class="step__num">03<small>INTERACTION</small></p></div>
+        <div>
+          <h2>Designing for hands in VR</h2>
+          <ul class="cs-list"><li><strong>Item inspection cards.</strong> Grab a herb or the spray and a small terminal-style card appears above it, with the name, what it does, and a hint (for example, “Combine with a RED HERB at the mix station”). It always turns to face you and disappears 0.4 s after you let go.</li><li><strong>Custom hand-grab poses</strong> so each item sits naturally in the hand. I tuned which fingers lock or flex per object.</li><li><strong>Visible spray feedback.</strong> While you spray inside the treatment zone, soft green mist marks land where the nozzle points, so you can see what you've covered.</li><li><strong>The door closes behind you</strong> once you're 1.5 m into the room, which commits you to the task.</li></ul>
+          <figure class="shot "><div class="sel sel--on sel--img"><img src="vr-hand-grab-pose.jpg" alt="Unity scene and inspector showing a custom hand grab pose for the healing spray" loading="lazy" /></div><figcaption>Tuning a custom hand-grab pose for the spray</figcaption></figure>
+        </div>
+      </section>
+      <section class="step">
+        <div class="step__side"><p class="step__num">04<small>ATMOSPHERE</small></p></div>
+        <div>
+          <h2>Sound and light that react to progress</h2>
+          <ul class="cs-list"><li>A quiet vent hum and metal creaks that play from random directions around your head.</li><li>A heartbeat that speeds up while you treat the patient, then fades when they stabilize.</li><li>Once the patient is stable, the lights cut out, the patient twitches in the dark, and then something starts banging on the door. That scripted scare is the payoff for finishing.</li></ul>
+          <p class="note">Scenes use asset-store environment and effects packs; the task system, interactions, UI cards and scare sequence are my own scripts.</p>
+        </div>
+      </section>
+      <section class="step">
+        <div class="step__side"><p class="step__num">05<small>LEARNINGS</small></p></div>
+        <div>
+          <h2>What I'd do next</h2>
+          <ul class="cs-list"><li>Playtest with first-time VR users to find where they hesitate.</li><li>Measure time per step and errors to see whether the horror layer helps or hurts how well people remember the steps.</li><li>Finish the remaining sound effects (pickups, the mix station, step chimes) and add an end-of-training summary.</li></ul>
+        </div>
+      </section>
+
+      <nav class="nextnav" aria-label="Project navigation">
+        <a href="index.html#work">← ALL WORK</a>
+        <a href="case-kiosk.html">NEXT →</a>
+      </nav>
+    </div>
+    <div class="bits-layer" data-bits data-bits-page aria-hidden="true"></div>
+  </main>
+
+  <footer class="foot">
+    <span>© 2026 Sage Guzman</span>
+    <span class="pixel">built by hand · github pages</span>
+    <a href="#">back to top ↑</a>
+  </footer>
+  <script src="main.js?v=12"></script>
+</body>
+</html>
