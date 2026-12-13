@@ -195,8 +195,9 @@ setMotion(motionOn);
 //     never sit on top of content. Slow on purpose.
 // =========================================================
 document.querySelectorAll("[data-bits]").forEach((section) => {
-  const SPEED = [10, 22];                 // px per second (min, max)
-  const COUNT = () => Math.max(6, Math.round((section.clientWidth * section.clientHeight) / 70000));
+  const SPEED = section.dataset.bitsCount ? [16, 32] : [10, 22];   // px per second (min, max)
+  const fixed = parseInt(section.dataset.bitsCount, 10);      // side columns ask for a set number
+  const COUNT = () => fixed || Math.max(6, Math.round((section.clientWidth * section.clientHeight) / 70000));
   let obstacles = [], W = 0, H = 0;
   const bits = [];
 
@@ -253,80 +254,6 @@ document.querySelectorAll("[data-bits]").forEach((section) => {
   new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(section);
   let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(layout, 150); });
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { layout(); requestAnimationFrame(step); });
-});
-
-// =========================================================
-// 1c. Name animation: the letters build themselves out of grid squares,
-//     then the crisp type fades in. Hover a letter and it turns hollow.
-// =========================================================
-document.querySelectorAll(".hero__name").forEach((h1) => {
-  h1.querySelectorAll(".hero__line").forEach((line) => {       // wrap each letter for the hover effect
-    line.innerHTML = [...line.textContent].map((ch) => `<span class="ch">${ch}</span>`).join("");
-  });
-  if (!motionOn) return;                                         // paused / reduced motion: just show the name
-  const section = h1.closest("section");
-  h1.classList.add("is-building");
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
-    const sr = section.getBoundingClientRect();
-    const off = document.createElement("canvas");               // draw the real letters offscreen…
-    off.width = Math.ceil(sr.width); off.height = Math.ceil(sr.height);
-    if (!off.width || !off.height) { h1.classList.remove("is-building"); return; }
-    const o = off.getContext("2d");
-    o.fillStyle = "#000"; o.textBaseline = "top";
-    h1.querySelectorAll(".ch").forEach((ch) => {
-      const r = ch.getBoundingClientRect(), st = getComputedStyle(ch);
-      o.font = `${st.fontWeight} ${st.fontSize} ${st.fontFamily}`;
-      const m = o.measureText(ch.textContent);
-      const lineGap = (r.height - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent || r.height)) / 2;
-      o.fillText(ch.textContent, r.left - sr.left, r.top - sr.top + lineGap);
-    });
-    const data = o.getImageData(0, 0, off.width, off.height).data;
-    const cells = [];                                             // …then sample them on the page's grid
-    for (let y = 0; y < off.height - CELL; y += CELL) {
-      for (let x = 0; x < off.width - CELL; x += CELL) {
-        let a = 0;
-        for (let k = 0; k < 4; k++) {
-          const px = (x + (k % 2 ? CELL * 0.7 : CELL * 0.3)) | 0, py = (y + (k > 1 ? CELL * 0.7 : CELL * 0.3)) | 0;
-          a += data[(py * off.width + px) * 4 + 3];
-        }
-        if (a > 2 * 255) cells.push({ x, y });
-      }
-    }
-    if (!cells.length) { h1.classList.remove("is-building"); return; }
-    const cv = document.createElement("canvas");
-    cv.className = "name-build"; cv.setAttribute("aria-hidden", "true");
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    cv.width = off.width * dpr; cv.height = off.height * dpr;
-    cv.style.width = off.width + "px"; cv.style.height = off.height + "px";
-    section.append(cv);
-    const c = cv.getContext("2d"); c.scale(dpr, dpr); c.fillStyle = getComputedStyle(h1).color;
-    const maxX = Math.max(...cells.map((p) => p.x), 1);
-    cells.forEach((p) => {                                       // squares fly in from nearby, sweeping left → right
-      p.delay = (p.x / maxX) * 700 + Math.random() * 350;
-      const ang = Math.random() * Math.PI * 2, dist = 30 + Math.random() * 90;
-      p.sx = p.x + Math.cos(ang) * dist; p.sy = p.y + Math.sin(ang) * dist;
-    });
-    const DUR = 650, start = performance.now();
-    const ease = (t) => 1 - Math.pow(1 - t, 3);
-    function frame(now) {
-      const t0 = now - start;
-      c.clearRect(0, 0, off.width, off.height);
-      let done = true;
-      for (const p of cells) {
-        const t = Math.min(1, Math.max(0, (t0 - p.delay) / DUR));
-        if (t < 1) done = false;
-        if (t <= 0) continue;
-        const e = ease(t);
-        c.globalAlpha = e;
-        c.fillRect(p.sx + (p.x - p.sx) * e + 1, p.sy + (p.y - p.sy) * e + 1, CELL - 1, CELL - 1);
-      }
-      if (!done) return requestAnimationFrame(frame);
-      h1.classList.remove("is-building");                       // crisp letters fade in over the squares
-      cv.classList.add("is-done");
-      setTimeout(() => cv.remove(), 900);
-    }
-    requestAnimationFrame(frame);
-  });
 });
 
 // =========================================================

@@ -475,27 +475,15 @@ a { color: inherit; }
    ========================================================= */
 .step__side, .rz-side { position: relative; min-height: 100%; }
 .step__num, .rz-num { position: relative; z-index: 1; }
-.pixfield {
-  position: absolute; left: 0; right: 14%; top: clamp(130px, 12vw, 170px); bottom: 0;
-  opacity: .32;
-  -webkit-mask-image: radial-gradient(ellipse 70% 65% at 45% 50%, #000 35%, transparent 78%);
-          mask-image: radial-gradient(ellipse 70% 65% at 45% 50%, #000 35%, transparent 78%);
+.pixfield {                      /* empty side column: big hollow squares bounce around in here */
+  position: absolute; left: 0; right: 14%; top: clamp(130px, 12vw, 170px); bottom: 24px;
 }
+.pixfield .bit { opacity: .55; }
 .pixfield > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .rz-side .pixfield { top: clamp(110px, 9vw, 140px); right: 10%; }
 .step, .rz-sec { align-items: stretch; }
 @media (max-width: 700px) { .pixfield { display: none; } }
 @media print { .pixfield { display: none !important; } }
-
-/* =========================================================
-   NAME: builds from grid squares on load, letters turn hollow on hover
-   ========================================================= */
-.hero__name .ch { display: inline-block; transition: color .2s, -webkit-text-stroke-color .2s; -webkit-text-stroke: 0 var(--blue); }
-.hero__name .ch:hover { color: transparent; -webkit-text-stroke: .025em var(--blue); }
-.hero__name { transition: opacity .6s; }
-.hero__name.is-building { opacity: 0; }
-.name-build { position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none; transition: opacity .7s; }
-.name-build.is-done { opacity: 0; }
 
 /* =========================================================
    GRAPHIC DESIGN CARDS (from the old portfolio) + "see all" button
@@ -538,3 +526,34 @@ a { color: inherit; }
 .card--big .sel, .grid.is-filtered .card--big .sel { aspect-ratio: 16 / 9; min-height: 0; height: auto; flex: none; }
 .grid { align-items: start; }
 .stats-row .stat strong { font-size: clamp(30px, 3.2vw, 46px); white-space: nowrap; }
+
+/* =========================================================
+   RESUME PRINT / PDF — compact, standard resume sizing
+   ========================================================= */
+@media print {
+  @page { size: letter; margin: 0.5in 0.6in; }
+  html, body { font-size: 10pt; line-height: 1.35; }
+  .pixfield, .bit, .motion-toggle, .deco, .grid__more { display: none !important; }
+  .rz-hero { margin: 0 0 6pt; }
+  .rz-name { font-size: 20pt !important; margin: 0; }
+  .rz-hero .pixel { font-size: 8pt; margin: 2pt 0 4pt !important; }
+  .rz-contact a { font-size: 9.5pt; }
+  .rz { padding: 0 !important; }
+  .rz-sec { display: grid; grid-template-columns: 1.1in 1fr; gap: 0 14pt; padding: 7pt 0 !important;
+            border-top: 0.75pt solid #999; break-inside: auto !important; min-height: 0 !important; }
+  .rz-side { min-height: 0 !important; }
+  .rz-num { font-size: 0 !important; line-height: 1; }
+  .rz-num small { font-size: 8pt !important; margin: 2pt 0 0 !important; }
+  .rz-lead { font-size: 10pt !important; line-height: 1.4; font-weight: 400; letter-spacing: 0; }
+  .rz-item { padding: 0 0 6pt !important; break-inside: avoid; }
+  .rz-item + .rz-item { padding-top: 6pt !important; border-top: 0.5pt dashed #bbb; }
+  .rz-item h2 { font-size: 11pt !important; }
+  .rz-date { font-size: 7.5pt !important; }
+  .rz-role { font-size: 9.5pt; margin: 1pt 0 3pt !important; }
+  .rz-item ul { padding-left: 13pt; }
+  .rz-item li { font-size: 9.5pt; margin: 1.5pt 0 !important; }
+  .skills--rz div { grid-template-columns: 0.8in 1fr; gap: 8pt; padding: 3pt 0 !important; }
+  .skills--rz dt { font-size: 7.5pt; padding-top: 1pt; }
+  .skills--rz dd { font-size: 9.5pt; }
+  .tick::before, .rz-num small::before { width: 6pt; height: 6pt; }
+}
