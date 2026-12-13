@@ -53,6 +53,7 @@ document.querySelectorAll("[data-field]").forEach((section) => {
   const gridLayer = document.createElement("canvas"); // grid lines drawn once, reused every frame
   const gctx = gridLayer.getContext("2d");
   let w, h, cols, rows, dpr, t = Math.random() * 100, visible = true, lastTs = 0;
+  const TH = THRESHOLD + (section.dataset.density === "low" ? 0.2 : 0);
   // Optional halftone image drawn INTO the grid: data-image, data-image-box="x,y,w,h" (0–1 of the section), data-image-align
   let weights = null, haloW = null, img = null;
   let maskImg = null;
@@ -138,7 +139,7 @@ document.querySelectorAll("[data-field]").forEach((section) => {
           if (d < RADIUS) n += smooth(RADIUS, 0, d) * 0.75 * glow;
         }
         // soft edge instead of on/off: squares fade in as the value rises
-        const a = smooth(THRESHOLD - 0.12, THRESHOLD + 0.45, n);
+        const a = smooth(TH - 0.12, TH + 0.45, n);
         if (a > 0.02) {
           ctx.globalAlpha = a;
           ctx.fillRect(x + 2, y + 2, CELL - 3, CELL - 3);
@@ -184,6 +185,37 @@ document.querySelectorAll("[data-field]").forEach((section) => {
 setMotion(motionOn);
 
 // =========================================================
+// 1b. Hollow squares scattered over the giant name (Bits & Pieces style)
+// =========================================================
+document.querySelectorAll("[data-bits]").forEach((section) => {
+  const blocks = () => [...section.querySelectorAll(".block, .motion-toggle")].map((b) => b.getBoundingClientRect());
+  const bits = [];
+  function spot(el) {
+    const r = section.getBoundingClientRect(), bl = blocks();
+    for (let tries = 0; tries < 40; tries++) {
+      const size = CELL * (1 + Math.floor(Math.random() * 3));
+      const x = Math.floor(Math.random() * (r.width / CELL - 3)) * CELL;
+      const y = Math.floor(Math.random() * (r.height / CELL - 3)) * CELL;
+      const box = { left: r.left + x - 6, top: r.top + y - 6, right: r.left + x + size + 6, bottom: r.top + y + size + 6 };
+      const hits = bl.some((b) => !(box.right < b.left || box.left > b.right || box.bottom < b.top || box.top > b.bottom));
+      if (!hits) { Object.assign(el.style, { left: x + "px", top: y + "px", width: size + "px", height: size + "px" }); return; }
+    }
+    el.style.display = "none";
+  }
+  function layout() {
+    const want = Math.round((section.clientWidth * section.clientHeight) / 26000);
+    while (bits.length < want) { const b = document.createElement("span"); b.className = "bit"; b.setAttribute("aria-hidden", "true"); section.append(b); bits.push(b); }
+    bits.forEach((b, i) => { b.style.display = i < want ? "" : "none"; if (i < want) spot(b); });
+  }
+  layout();
+  let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(layout, 200); });
+  setInterval(() => {
+    if (!motionOn || document.hidden) return;
+    for (let k = 0; k < 2; k++) { const b = bits[Math.floor(Math.random() * bits.length)]; if (b && b.style.display !== "none") spot(b); }
+  }, 1600);
+});
+
+// =========================================================
 // 2. "your image here" stickers on placeholders
 //    (they disappear automatically once you swap in an <img>)
 // =========================================================
@@ -192,6 +224,27 @@ document.querySelectorAll(".sel > .ph").forEach((ph) => {
   label.className = "sel-label";
   label.textContent = "your image here";
   ph.after(label);
+});
+
+// =========================================================
+// 2b. Halftone hover effects + tool "recipe" labels on project cards
+// =========================================================
+const FX = ["fx--dots", "fx--lines", "fx--mosaic"];
+document.querySelectorAll(".card").forEach((card, i) => {
+  const sel = card.querySelector(".sel");
+  if (!sel) return;
+  const fx = document.createElement("span");
+  fx.className = "fx " + FX[i % FX.length];
+  fx.setAttribute("aria-hidden", "true");
+  sel.append(fx);
+  const tools = card.querySelector(".meta span");
+  if (tools) {
+    const label = document.createElement("span");
+    label.className = "recipe";
+    label.setAttribute("aria-hidden", "true");
+    label.textContent = tools.textContent.split("·").map((t) => t.trim()).filter(Boolean).join("\n+ ");
+    sel.append(label);
+  }
 });
 
 // =========================================================

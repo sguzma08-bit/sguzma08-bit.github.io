@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Silkscreen&family=DotGothic16&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=6" />
+  <link rel="stylesheet" href="style.css?v=7" />
 </head>
 <body>
   <a class="skip" href="#work">Skip to work</a>
@@ -26,10 +26,11 @@
 
   <main>
     <!-- ========== HERO: pixel field with cut-out blocks ========== -->
-    <section class="hero field" data-field aria-label="Introduction">
-      <div class="block block--name corner-br">
-        <h1 class="giant">SAGE<br />GUZMAN.</h1>
-      </div>
+    <section class="hero field" data-field data-density="low" data-bits aria-label="Introduction">
+      <h1 class="hero__name" aria-label="Sage Guzman">
+        <span class="hero__line" aria-hidden="true"><svg class="pix" viewBox="0 0 5 7" aria-hidden="true"><rect x="1.06" y="0.06" width="0.88" height="0.88"/><rect x="2.06" y="0.06" width="0.88" height="0.88"/><rect x="3.06" y="0.06" width="0.88" height="0.88"/><rect x="0.06" y="1.06" width="0.88" height="0.88"/><rect x="4.06" y="1.06" width="0.88" height="0.88"/><rect x="0.06" y="2.06" width="0.88" height="0.88"/><rect x="1.06" y="3.06" width="0.88" height="0.88"/><rect x="2.06" y="3.06" width="0.88" height="0.88"/><rect x="3.06" y="3.06" width="0.88" height="0.88"/><rect x="4.06" y="4.06" width="0.88" height="0.88"/><rect x="0.06" y="5.06" width="0.88" height="0.88"/><rect x="4.06" y="5.06" width="0.88" height="0.88"/><rect x="1.06" y="6.06" width="0.88" height="0.88"/><rect x="2.06" y="6.06" width="0.88" height="0.88"/><rect x="3.06" y="6.06" width="0.88" height="0.88"/></svg>AGE</span>
+        <span class="hero__line" aria-hidden="true">GUZMAN.</span>
+      </h1>
 
       <p class="block block--label">11.22</p>
 
@@ -140,8 +141,6 @@
 
     <!-- ========== ABOUT ========== -->
     <section id="about" class="about">
-      <span class="deco deco--flower d-about-flower" aria-hidden="true"></span>
-      <span class="deco deco--blob d-about-blob" aria-hidden="true"></span>
       <div class="wrap about__grid">
         <div class="about__photo">
           <div class="sel sel--on"><span class="sel__tag">#ME.jpg</span>
@@ -175,7 +174,7 @@
           <li><a href="mailto:morgaansage@gmail.com">morgaansage@gmail.com</a></li>
           <li><a href="https://www.linkedin.com/in/morgan-sage-guzman" target="_blank" rel="noopener">LinkedIn ↗</a></li>
           <li><a href="https://sguzma08-bit.itch.io/" target="_blank" rel="noopener">itch.io ↗</a></li>
-          <li><a href="https://github.com/morgaansage-hub/morgaansage.github.io-" target="_blank" rel="noopener">GitHub ↗</a></li>
+          <li><a href="https://github.com/morgaansage-hub" target="_blank" rel="noopener">GitHub ↗</a></li>
           <li><a href="resume.html">Resume →</a></li>
         </ul>
       </div>
@@ -189,6 +188,6 @@
     <a href="#">back to top ↑</a>
   </footer>
 
-  <script src="main.js?v=4"></script>
+  <script src="main.js?v=7"></script>
 </body>
 </html>
