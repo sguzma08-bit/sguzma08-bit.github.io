@@ -42,13 +42,16 @@ document.querySelectorAll("[data-field]").forEach((section) => {
   canvas.setAttribute("aria-hidden", "true");
   section.prepend(canvas);
   section.classList.add("has-canvas");
-  const btn = document.createElement("button");
-  btn.type = "button";
-  btn.className = "motion-toggle";
-  btn.title = "Pause or play the background animation";
-  btn.addEventListener("click", () => setMotion(!motionOn));
-  section.append(btn);
-  motionButtons.push(btn);
+  const soft = section.hasAttribute("data-soft");   // faint background fields in empty columns
+  if (!soft) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "motion-toggle";
+    btn.title = "Pause or play the background animation";
+    btn.addEventListener("click", () => setMotion(!motionOn));
+    section.append(btn);
+    motionButtons.push(btn);
+  }
   const ctx = canvas.getContext("2d");
   const gridLayer = document.createElement("canvas"); // grid lines drawn once, reused every frame
   const gctx = gridLayer.getContext("2d");
@@ -105,6 +108,7 @@ document.querySelectorAll("[data-field]").forEach((section) => {
   function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     w = section.clientWidth; h = section.clientHeight;
+    if (!w || !h) return;                      // not laid out yet: wait for the next resize
     for (const c of [canvas, gridLayer]) { c.width = w * dpr; c.height = h * dpr; }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     gctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -121,6 +125,7 @@ document.querySelectorAll("[data-field]").forEach((section) => {
 
   const RADIUS = 150;
   function draw() {
+    if (!w || !h || !gridLayer.width || !gridLayer.height) return;
     ctx.clearRect(0, 0, w, h);
     ctx.globalAlpha = 1;
     ctx.drawImage(gridLayer, 0, 0, w, h);

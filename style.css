@@ -469,3 +469,21 @@ a { color: inherit; }
   .block--label { grid-row: auto; margin-left: 12px; }
 }
 @media print { .bit, .fx, .recipe { display: none !important; } }
+
+/* =========================================================
+   SOFT PIXEL FIELDS in empty side columns (case study + resume)
+   Faint, drifting, faded at the edges so they never compete with text
+   ========================================================= */
+.step__side, .rz-side { position: relative; min-height: 100%; }
+.step__num, .rz-num { position: relative; z-index: 1; }
+.pixfield {
+  position: absolute; left: 0; right: 14%; top: clamp(130px, 12vw, 170px); bottom: 0;
+  opacity: .32;
+  -webkit-mask-image: radial-gradient(ellipse 70% 65% at 45% 50%, #000 35%, transparent 78%);
+          mask-image: radial-gradient(ellipse 70% 65% at 45% 50%, #000 35%, transparent 78%);
+}
+.pixfield > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rz-side .pixfield { top: clamp(110px, 9vw, 140px); right: 10%; }
+.step, .rz-sec { align-items: stretch; }
+@media (max-width: 700px) { .pixfield { display: none; } }
+@media print { .pixfield { display: none !important; } }
