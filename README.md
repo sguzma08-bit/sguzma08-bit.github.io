@@ -5,14 +5,15 @@ A Swiss-grid × pixel-tech portfolio for GitHub Pages. Plain HTML/CSS/JS, so the
 ## Files
 All files live at the TOP LEVEL of the repo (no folders), so uploads can't get misplaced:
 ```
-index.html        ← home page
-resume.html       ← resume page
-case-study.html   ← case study template (duplicate per project)
-style.css         ← all styles (colors at the top under :root)
-main.js           ← animated pixel grid, pause button, filters
-flower.png, blob.png (+ -mask copies) ← halftone art in the grid
-resume.pdf        ← add your PDF here for the Download button
+index.html          ← home page (name, work grid, about, contact)
+case-spotify.html   ← Spotify case study
+case-spring.html    ← Spring Environmental case study
+case-study.html     ← blank template for future case studies
+resume.html         ← resume page   ·  resume.pdf ← the Download PDF button
+style.css · main.js ← all styles and animation
+*.jpg               ← case study images (spotify-*, spring-*)
 ```
+Graphic design thumbnails load from your Adobe Portfolio (cdn.myportfolio.com).
 Put new images at the top level too, and reference them by name, e.g. <img src="my-app.jpg">.
 
 ## Put it online (GitHub Pages)

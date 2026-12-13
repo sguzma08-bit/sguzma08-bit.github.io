@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spring Environmental Website — Sage Guzman</title>
+  <meta name="description" content="Website redesign case study for Spring Environmental, an environmental consulting and safety training firm in Spokane, WA." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Silkscreen&family=DotGothic16&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=9" />
+</head>
+<body>
+  <header class="top">
+    <a class="top__name" href="index.html">sageguzman</a>
+    <nav class="top__nav" aria-label="Main">
+      <a href="index.html#work">Work</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+      <a href="resume.html">Resume</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="cs-hero field" data-field>
+      <a class="block block--back" href="index.html#work">← BACK TO WORK</a>
+      <div class="block block--title corner-br">
+        <p class="pixel tick" style="margin:0 0 10px">#UX.02 · WEBSITE REDESIGN</p>
+        <h1 class="giant giant--sm">SPRING<br />ENVIRON<br />MENTAL.</h1>
+      </div>
+      <div class="block block--sum corner-tl">
+        <p>Spring Environmental helps manufacturers in Spokane, WA meet air, water and hazardous waste rules, and teaches OSHA HAZWOPER safety classes. Their site made people work to find out what the company does, when classes run, and how to get in touch. I redesigned the key pages around three jobs: request a quote, register for training, and call.</p>
+        <dl class="facts">
+          <div><dt>Role</dt><dd>UX/UI designer</dd></div>
+          <div><dt>Scope</dt><dd>Home, Training, Contact + mobile</dd></div>
+          <div><dt>Deliverables</dt><dd>Component kit, desktop + mobile pages</dd></div>
+          <div><dt>Tools</dt><dd>Figma</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="cs wrap">
+          <figure class="shot "><div class="sel sel--on sel--img"><span class="sel__tag">home.jpg</span><img src="spring-home-hero.jpg" alt="Spring Environmental homepage hero with Request a quote and Register for training buttons" /></div><figcaption>Redesigned homepage hero</figcaption></figure>
+      <section class="step">
+        <div class="step__side"><p class="step__num">01<small>PROBLEM</small></p><div class="pixfield" data-field data-soft aria-hidden="true"></div></div>
+        <div>
+          <h2>What wasn't working</h2>
+          <p>My review of the current site turned up a set of findings, each of which the redesign answers directly:</p>
+          <ul class="cs-list"><li><strong>Unclear purpose.</strong> The homepage didn't say what Spring does or who it's for.</li><li><strong>Six separate contact forms</strong>, and no clear way to request a quote.</li><li><strong>Class dates were hidden</strong> behind TicketLeap text links.</li><li><strong>Few trust signals</strong>: no client logos, credentials or testimonials.</li><li><strong>The phone number was hard to find</strong>, even though many clients prefer to call.</li><li><strong>Questions went to the wrong place</strong>: people contacted the conference center instead of Spring.</li><li><strong>A fixed-width layout</strong> that doesn't fit phones.</li></ul>
+        </div>
+      </section>
+      <section class="step">
+        <div class="step__side"><p class="step__num">02<small>SYSTEM</small></p><div class="pixfield" data-field data-soft aria-hidden="true"></div></div>
+        <div>
+          <h2>A small component kit first</h2>
+          <p>Before any pages, I built the pieces every page reuses: service icons, four button styles, a service card, a class row with date, status and Register button, form fields, and a shared header and footer with the phone number always visible. Designing the parts first kept all three pages consistent and quick to build.</p>
+          <figure class="shot "><div class="sel sel--on sel--img"><img src="spring-components.jpg" alt="Component sheet: icons, buttons, header, footer, service card, class row and form fields" loading="lazy" /></div><figcaption>Component kit</figcaption></figure>
+        </div>
+      </section>
+      <section class="step">
+        <div class="step__side"><p class="step__num">03<small>HOME</small></p><div class="pixfield" data-field data-soft aria-hidden="true"></div></div>
+        <div>
+          <h2>Say what Spring does in the first sentence</h2>
+          <ul class="cs-list"><li>The headline says what Spring does and who it's for, with two clear actions: <strong>Request a quote</strong> and <strong>Register for training</strong>.</li><li>The phone number sits in the header and the hero, for clients who'd rather call.</li><li>Upcoming HAZWOPER dates appear right on the homepage, with seat status.</li><li>Client logos, credentials and a testimonial build trust.</li><li>The monthly HAZWOPER Challenge quiz moved to Training, where past students look for it.</li></ul>
+          <figure class="shot shot--tall"><div class="sel sel--on sel--img"><span class="sel__tag">scroll ↕</span><img src="spring-home.jpg" alt="Full redesigned homepage" loading="lazy" /></div><figcaption>Full homepage (scroll inside the frame)</figcaption></figure>
+        </div>
+      </section>
+      <section class="step">
+        <div class="step__side"><p class="step__num">04<small>TRAINING</small></p><div class="pixfield" data-field data-soft aria-hidden="true"></div></div>
+        <div>
+          <h2>Register in one tap, not a text link</h2>
+          <ul class="cs-list"><li>The next HAZWOPER Refresher date and a Register button sit at the top of the page.</li><li>Every class gets its own Register button instead of a TicketLeap text link, plus filters by topic.</li><li>On-site crew training gets its own button and section.</li><li>The class location says plainly that questions go to Spring, not the conference center.</li></ul>
+          <figure class="shot shot--tall"><div class="sel sel--on sel--img"><span class="sel__tag">scroll ↕</span><img src="spring-training.jpg" alt="Redesigned training page with class list and Register buttons" loading="lazy" /></div><figcaption>Training page (scroll inside the frame)</figcaption></figure>
+        </div>
+      </section>
+      <section class="step">
+        <div class="step__side"><p class="step__num">05<small>CONTACT</small></p><div class="pixfield" data-field data-soft aria-hidden="true"></div></div>
+        <div>
+          <h2>One form instead of six</h2>
+          <ul class="cs-list"><li>A single form replaces six separate ones. A “What can we help with?” dropdown sorts each request.</li><li>Company, site location and phone fields tell Spring what each request is about before they reply.</li><li>Phone, email and both addresses sit beside the form, with click-to-call.</li></ul>
+          <figure class="shot "><div class="sel sel--on sel--img"><img src="spring-contact.jpg" alt="Redesigned contact page with one form and contact details" loading="lazy" /></div><figcaption>Contact page</figcaption></figure>
+        </div>
+      </section>
+      <section class="step">
+        <div class="step__side"><p class="step__num">06<small>MOBILE</small></p><div class="pixfield" data-field data-soft aria-hidden="true"></div></div>
+        <div>
+          <h2>Built for the phone in a site manager's pocket</h2>
+          <p>The current site is fixed-width. On mobile, buttons go full width, services collapse into a tappable list, the next class is one tap from Register, and <strong>Call</strong> is always in the header.</p>
+          <figure class="shot shot--phone shot--tall"><div class="sel sel--on sel--img"><span class="sel__tag">390px</span><img src="spring-mobile.jpg" alt="Redesigned homepage on mobile" loading="lazy" /></div><figcaption>Mobile homepage (scroll inside the frame)</figcaption></figure>
+        </div>
+      </section>
+      <section class="step">
+        <div class="step__side"><p class="step__num">07<small>NEXT</small></p><div class="pixfield" data-field data-soft aria-hidden="true"></div></div>
+        <div>
+          <h2>What I'd do next</h2>
+          <ul class="cs-list"><li>Replace placeholders with real photos of Spring's team and sites, real client logos, and a real testimonial.</li><li>Usability-test the one-form contact flow and the class registration path with Spring's actual clients.</li><li>Connect the class list to the live TicketLeap calendar so dates stay current.</li></ul>
+        </div>
+      </section>
+
+      <nav class="nextnav" aria-label="Project navigation">
+        <a href="index.html#work">← ALL WORK</a>
+        <a href="case-spotify.html">NEXT →</a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <span>© 2026 Sage Guzman</span>
+    <span class="pixel">built by hand · github pages</span>
+    <a href="#">back to top ↑</a>
+  </footer>
+  <script src="main.js?v=9"></script>
+</body>
+</html>

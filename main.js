@@ -190,34 +190,143 @@ document.querySelectorAll("[data-field]").forEach((section) => {
 setMotion(motionOn);
 
 // =========================================================
-// 1b. Hollow squares scattered over the giant name (Bits & Pieces style)
+// 1b. Big hollow squares that drift and bounce (DVD-screensaver style)
+//     They bounce off the section edges AND off text boxes, so they
+//     never sit on top of content. Slow on purpose.
 // =========================================================
 document.querySelectorAll("[data-bits]").forEach((section) => {
-  const blocks = () => [...section.querySelectorAll(".block, .motion-toggle")].map((b) => b.getBoundingClientRect());
+  const SPEED = [10, 22];                 // px per second (min, max)
+  const COUNT = () => Math.max(6, Math.round((section.clientWidth * section.clientHeight) / 70000));
+  let obstacles = [], W = 0, H = 0;
   const bits = [];
-  function spot(el) {
-    const r = section.getBoundingClientRect(), bl = blocks();
-    for (let tries = 0; tries < 40; tries++) {
-      const size = CELL * (1 + Math.floor(Math.random() * 3));
-      const x = Math.floor(Math.random() * (r.width / CELL - 3)) * CELL;
-      const y = Math.floor(Math.random() * (r.height / CELL - 3)) * CELL;
-      const box = { left: r.left + x - 6, top: r.top + y - 6, right: r.left + x + size + 6, bottom: r.top + y + size + 6 };
-      const hits = bl.some((b) => !(box.right < b.left || box.left > b.right || box.bottom < b.top || box.top > b.bottom));
-      if (!hits) { Object.assign(el.style, { left: x + "px", top: y + "px", width: size + "px", height: size + "px" }); return; }
+
+  function measure() {
+    const r = section.getBoundingClientRect();
+    W = section.clientWidth; H = section.clientHeight;
+    obstacles = [...section.querySelectorAll(".block, .motion-toggle")].map((el) => {
+      const b = el.getBoundingClientRect();
+      return { l: b.left - r.left - 6, t: b.top - r.top - 6, r: b.right - r.left + 6, b: b.bottom - r.top + 6 };
+    });
+  }
+  const hits = (x, y, s) => obstacles.some((o) => x < o.r && x + s > o.l && y < o.b && y + s > o.t);
+
+  function place(bit) {
+    for (let tries = 0; tries < 60; tries++) {
+      const x = Math.random() * (W - bit.s), y = Math.random() * (H - bit.s);
+      if (!hits(x, y, bit.s)) { bit.x = x; bit.y = y; return true; }
     }
-    el.style.display = "none";
+    return false;
   }
+  function make() {
+    const el = document.createElement("span");
+    el.className = "bit"; el.setAttribute("aria-hidden", "true");
+    const s = CELL * (2 + Math.floor(Math.random() * 3));          // 2–4 grid cells: the "big ones"
+    const sp = SPEED[0] + Math.random() * (SPEED[1] - SPEED[0]);
+    const ang = Math.random() * Math.PI * 2;
+    el.style.width = el.style.height = s + "px";
+    section.append(el);
+    const bit = { el, s, x: 0, y: 0, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp };
+    if (!place(bit)) { el.remove(); return; }
+    bits.push(bit);
+  }
+  const draw = (b) => { b.el.style.transform = `translate(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px)`; };
   function layout() {
-    const want = Math.round((section.clientWidth * section.clientHeight) / 26000);
-    while (bits.length < want) { const b = document.createElement("span"); b.className = "bit"; b.setAttribute("aria-hidden", "true"); section.append(b); bits.push(b); }
-    bits.forEach((b, i) => { b.style.display = i < want ? "" : "none"; if (i < want) spot(b); });
+    measure();
+    while (bits.length < COUNT()) { const n = bits.length; make(); if (bits.length === n) break; }
+    bits.forEach((b) => { if (b.x + b.s > W || b.y + b.s > H || hits(b.x, b.y, b.s)) place(b); draw(b); });
   }
-  layout();
-  let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(layout, 200); });
-  setInterval(() => {
-    if (!motionOn || document.hidden) return;
-    for (let k = 0; k < 2; k++) { const b = bits[Math.floor(Math.random() * bits.length)]; if (b && b.style.display !== "none") spot(b); }
-  }, 1600);
+
+  let last = 0, visible = true;
+  function step(ts) {
+    const dt = Math.min(0.05, (ts - (last || ts)) / 1000); last = ts;
+    if (motionOn && visible) {
+      for (const b of bits) {
+        let nx = b.x + b.vx * dt;                                   // move on x; bounce off walls and text boxes
+        if (nx < 0 || nx + b.s > W || hits(nx, b.y, b.s)) { b.vx *= -1; nx = b.x; }
+        let ny = b.y + b.vy * dt;                                   // then y
+        if (ny < 0 || ny + b.s > H || hits(nx, ny, b.s)) { b.vy *= -1; ny = b.y; }
+        b.x = nx; b.y = ny; draw(b);
+      }
+    }
+    requestAnimationFrame(step);
+  }
+  new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(section);
+  let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(layout, 150); });
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { layout(); requestAnimationFrame(step); });
+});
+
+// =========================================================
+// 1c. Name animation: the letters build themselves out of grid squares,
+//     then the crisp type fades in. Hover a letter and it turns hollow.
+// =========================================================
+document.querySelectorAll(".hero__name").forEach((h1) => {
+  h1.querySelectorAll(".hero__line").forEach((line) => {       // wrap each letter for the hover effect
+    line.innerHTML = [...line.textContent].map((ch) => `<span class="ch">${ch}</span>`).join("");
+  });
+  if (!motionOn) return;                                         // paused / reduced motion: just show the name
+  const section = h1.closest("section");
+  h1.classList.add("is-building");
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+    const sr = section.getBoundingClientRect();
+    const off = document.createElement("canvas");               // draw the real letters offscreen…
+    off.width = Math.ceil(sr.width); off.height = Math.ceil(sr.height);
+    if (!off.width || !off.height) { h1.classList.remove("is-building"); return; }
+    const o = off.getContext("2d");
+    o.fillStyle = "#000"; o.textBaseline = "top";
+    h1.querySelectorAll(".ch").forEach((ch) => {
+      const r = ch.getBoundingClientRect(), st = getComputedStyle(ch);
+      o.font = `${st.fontWeight} ${st.fontSize} ${st.fontFamily}`;
+      const m = o.measureText(ch.textContent);
+      const lineGap = (r.height - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent || r.height)) / 2;
+      o.fillText(ch.textContent, r.left - sr.left, r.top - sr.top + lineGap);
+    });
+    const data = o.getImageData(0, 0, off.width, off.height).data;
+    const cells = [];                                             // …then sample them on the page's grid
+    for (let y = 0; y < off.height - CELL; y += CELL) {
+      for (let x = 0; x < off.width - CELL; x += CELL) {
+        let a = 0;
+        for (let k = 0; k < 4; k++) {
+          const px = (x + (k % 2 ? CELL * 0.7 : CELL * 0.3)) | 0, py = (y + (k > 1 ? CELL * 0.7 : CELL * 0.3)) | 0;
+          a += data[(py * off.width + px) * 4 + 3];
+        }
+        if (a > 2 * 255) cells.push({ x, y });
+      }
+    }
+    if (!cells.length) { h1.classList.remove("is-building"); return; }
+    const cv = document.createElement("canvas");
+    cv.className = "name-build"; cv.setAttribute("aria-hidden", "true");
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = off.width * dpr; cv.height = off.height * dpr;
+    cv.style.width = off.width + "px"; cv.style.height = off.height + "px";
+    section.append(cv);
+    const c = cv.getContext("2d"); c.scale(dpr, dpr); c.fillStyle = getComputedStyle(h1).color;
+    const maxX = Math.max(...cells.map((p) => p.x), 1);
+    cells.forEach((p) => {                                       // squares fly in from nearby, sweeping left → right
+      p.delay = (p.x / maxX) * 700 + Math.random() * 350;
+      const ang = Math.random() * Math.PI * 2, dist = 30 + Math.random() * 90;
+      p.sx = p.x + Math.cos(ang) * dist; p.sy = p.y + Math.sin(ang) * dist;
+    });
+    const DUR = 650, start = performance.now();
+    const ease = (t) => 1 - Math.pow(1 - t, 3);
+    function frame(now) {
+      const t0 = now - start;
+      c.clearRect(0, 0, off.width, off.height);
+      let done = true;
+      for (const p of cells) {
+        const t = Math.min(1, Math.max(0, (t0 - p.delay) / DUR));
+        if (t < 1) done = false;
+        if (t <= 0) continue;
+        const e = ease(t);
+        c.globalAlpha = e;
+        c.fillRect(p.sx + (p.x - p.sx) * e + 1, p.sy + (p.y - p.sy) * e + 1, CELL - 1, CELL - 1);
+      }
+      if (!done) return requestAnimationFrame(frame);
+      h1.classList.remove("is-building");                       // crisp letters fade in over the squares
+      cv.classList.add("is-done");
+      setTimeout(() => cv.remove(), 900);
+    }
+    requestAnimationFrame(frame);
+  });
 });
 
 // =========================================================
@@ -263,7 +372,7 @@ const count = document.getElementById("count");
 function applyFilter(cat) {
   let shown = 0;
   cards.forEach((card) => {
-    const match = cat === "all" || card.dataset.cat === cat;
+    const match = (cat === "all" && !card.hasAttribute("data-more")) || card.dataset.cat === cat;
     card.classList.toggle("is-hidden", !match);
     if (match) shown++;
   });
@@ -276,6 +385,8 @@ function applyFilter(cat) {
   const total = document.getElementById("total");
   if (total) total.textContent = "/" + String(cards.length).padStart(2, "0");
   if (count) scramble(count, String(shown).padStart(2, "0"));
+  const more = document.querySelector(".grid__more");
+  if (more) more.hidden = cat !== "all";
 }
 // quick digit-scramble so the count visibly updates
 let scrambleTimer;
@@ -291,4 +402,8 @@ function scramble(el, finalText) {
   }, 45);
 }
 filters.forEach((f) => f.addEventListener("click", () => applyFilter(f.dataset.filter)));
+document.querySelectorAll("[data-show]").forEach((b) => b.addEventListener("click", () => {
+  applyFilter(b.dataset.show);
+  document.getElementById("work").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+}));
 if (cards.length) applyFilter("all");

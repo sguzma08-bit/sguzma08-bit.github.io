@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spotify: Make Hidden Features Visible — Sage Guzman</title>
+  <meta name="description" content="UX research and redesign case study: making Spotify's data, storage and stats features findable, and explaining errors." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Silkscreen&family=DotGothic16&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=9" />
+</head>
+<body>
+  <header class="top">
+    <a class="top__name" href="index.html">sageguzman</a>
+    <nav class="top__nav" aria-label="Main">
+      <a href="index.html#work">Work</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+      <a href="resume.html">Resume</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="cs-hero field" data-field>
+      <a class="block block--back" href="index.html#work">← BACK TO WORK</a>
+      <div class="block block--title corner-br">
+        <p class="pixel tick" style="margin:0 0 10px">#UX.01 · RESEARCH + REDESIGN</p>
+        <h1 class="giant giant--sm">SPOTIFY.</h1>
+      </div>
+      <div class="block block--sum corner-tl">
+        <p>Spotify plays music well, but its data, storage and stats features are hard to find, and when the app fails it rarely says why. I researched where listeners get stuck, redesigned those flows inside Spotify's own design system, and tested the changes across three rounds. Finding Data Saver went from 2 of 5 testers to 5 of 5.</p>
+        <dl class="facts">
+          <div><dt>Role</dt><dd>UX researcher &amp; designer (solo)</dd></div>
+          <div><dt>Context</dt><dd>M.F.A. course · ARTI 601, AI in UX Research &amp; Data Analytics</dd></div>
+          <div><dt>Timeline</dt><dd>Fall 2026</dd></div>
+          <div><dt>Tools</dt><dd>Figma, Maze, UserTesting</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="cs wrap">
+          <figure class="shot "><div class="sel sel--on sel--img"><span class="sel__tag">hero.jpg</span><img src="spotify-quotes.jpg" alt="Research slide with interview quotes about blaming Wi-Fi and restarting the app" /></div><figcaption>What interviewees told me: when Spotify fails silently, people blame themselves.</figcaption></figure>
+      <section class="step">
+        <div class="step__side"><p class="step__num">01<small>PROBLEM</small></p><div class="pixfield" data-field data-soft aria-hidden="true"></div></div>
+        <div>
+          <h2>When Spotify hides what's happening, people blame themselves</h2>
+          <p>Music, podcasts and audiobooks share one Home feed, and when something breaks the app rarely says why. Public reports describe even paying subscribers stuck in troubleshooting loops. Key features like Data Saver and listening stats sit several taps deep, behind labels that don't match how people think about them.</p>
+          <p>At Spotify's scale (788M monthly users and 306M Premium subscribers in Q3 2026), small bits of friction reach a lot of people, many of them paying customers.</p>
+          <ul class="cs-list"><li><strong>RQ1</strong> How do people navigate music, podcasts and audiobooks in one feed?</li><li><strong>RQ2</strong> How do silent bugs affect the experience, and who do people blame?</li><li><strong>RQ3</strong> Can people find key features like listening stats and Data Saver?</li><li><strong>RQ4</strong> What changes would improve performance and satisfaction?</li></ul>
+        </div>
+      </section>
+      <section class="step">
+        <div class="step__side"><p class="step__num">02<small>RESEARCH</small></p><div class="pixfield" data-field data-soft aria-hidden="true"></div></div>
+        <div>
+          <h2>Four methods, seven listeners</h2>
+          <p>I combined secondary research with my own studies: a literature review of 11 sources (expert analysis, app-store reviews, news, community forums), a competitive analysis against Apple Music and YouTube Music, 5 in-depth interviews, and 5 moderated usability tests. I recruited a mix of Premium, free, former and non-users to avoid only hearing from fans.</p>
+          <div class="pair">
+          <figure class="shot "><div class="sel sel--on sel--img"><img src="spotify-methods.jpg" alt="Slide summarizing the four research methods" loading="lazy" /></div><figcaption>Methods summary</figcaption></figure>
+          <figure class="shot "><div class="sel sel--on sel--img"><img src="spotify-summary.jpg" alt="Slide summarizing four key insights with recommendations and severity" loading="lazy" /></div><figcaption>Findings, recommendations and severity</figcaption></figure>
+          </div>
+          <div class="stats-row"><div class="stat corner-br"><strong>1 of 5</strong>found their stats<small>without getting lost</small></div><div class="stat corner-br"><strong>2 of 5</strong>found Data Saver<small>one gave up</small></div><div class="stat corner-br"><strong>6–7×</strong>app restarts<small>before suspecting Spotify</small></div></div>
+          <blockquote class="quote">“After closing and opening it around the 6th or 7th time, I assume the server is down.”<cite>Interview participant · Spotify user</cite></blockquote>
+        </div>
+      </section>
+      <section class="step">
+        <div class="step__side"><p class="step__num">03<small>SYNTHESIS</small></p><div class="pixfield" data-field data-soft aria-hidden="true"></div></div>
+        <div>
+          <h2>Two kinds of listeners, four clear problems</h2>
+          <p>The research produced two profiles. <strong>The Switcher</strong>, a former or non-user, keeps podcasts and books in other apps and needs clear labels and honest errors before giving Spotify another chance. <strong>The Daily Premium Listener</strong> knows the app but still digs through Library looking for their own stats, and loops through fixes when playback fails.</p>
+          <ul class="cs-list"><li><strong>Stats are buried.</strong> “Library” sounds personal, so testers looked there and in Made For You, and got lost.</li><li><strong>Silent failures.</strong> With no error message, people assumed their phone or Wi-Fi was at fault, then force-closed, cleared history or reinstalled.</li><li><strong>Data Saver is skipped.</strong> Testers scrolled past it into dense Playback menus.</li><li><strong>Mixed formats break focus.</strong> 4 of 5 interviewees use other apps for podcasts and books.</li></ul>
+          <p>I then card-sorted 20 settings five ways and tree-tested the new groups to decide where each entry point should live. That became <strong>9 changes, each tied to a finding</strong>.</p>
+          <figure class="shot "><div class="sel sel--on sel--img"><img src="spotify-stats-chart.jpg" alt="Bar chart: completion without getting lost by task" loading="lazy" /></div><figcaption>Usability test: completed without getting lost, by task</figcaption></figure>
+        </div>
+      </section>
+      <section class="step">
+        <div class="step__side"><p class="step__num">04<small>DESIGN</small></p><div class="pixfield" data-field data-soft aria-hidden="true"></div></div>
+        <div>
+          <h2>Designed inside Spotify's system, not on top of it</h2>
+          <p>Every change reuses Spotify's existing patterns, colors and components, so nothing has to be re-learned. The three biggest changes:</p>
+          <ul class="cs-list"><li><strong>One “Data &amp; storage” card at the top of Settings.</strong> Data Saver, Offline mode, storage used and Clear cache live together, with a bar showing downloads vs. cache.</li><li><strong>Say when it's Spotify's fault.</strong> A banner explains outages; “Check status” opens a connection check (your internet, this device, Spotify) with “Play your downloads” and an opt-in “Notify me when it's fixed.” Failed actions show a toast instead of failing silently.</li><li><strong>Stats where people already look.</strong> A “Your stats” card on Home, a full stats page, and Library split into “Saved by you” and “Made for you.”</li></ul>
+          <div class="pair">
+          <figure class="shot "><div class="sel sel--on sel--img"><img src="spotify-settings.jpg" alt="Slide with the redesigned Settings screen showing the Data and storage card" loading="lazy" /></div><figcaption>Data &amp; storage grouped at the top of Settings</figcaption></figure>
+          <figure class="shot "><div class="sel sel--on sel--img"><img src="spotify-connection-check.jpg" alt="Slide with the connection check sheet that names the cause of an outage" loading="lazy" /></div><figcaption>Connection check: names the cause, offers a next step</figcaption></figure>
+          </div>
+        </div>
+      </section>
+      <section class="step">
+        <div class="step__side"><p class="step__num">05<small>TESTING</small></p><div class="pixfield" data-field data-soft aria-hidden="true"></div></div>
+        <div>
+          <h2>Three rounds: Maze, think-aloud and an A/B test</h2>
+          <p><strong>Round 1</strong> was an unmoderated Maze test of the Data &amp; storage card (5 testers). <strong>Rounds 2–3</strong> added 6 more testers through moderated think-alouds and UserTesting, with three new versions and an A/B test on where stats should live.</p>
+          <div class="stats-row"><div class="stat corner-br"><strong>2/5 → 5/5</strong>found Data Saver<small>today's app vs. redesign (Round 1)</small></div><div class="stat corner-br"><strong>1/3 → 3/3</strong>named Spotify as the cause<small>after rewording the outage banner</small></div><div class="stat corner-br"><strong>6 of 6</strong>found stats on Home<small>vs. 0 of 6 using the Library chip</small></div></div>
+          <figure class="shot "><div class="sel sel--on sel--img"><img src="spotify-ab-test.jpg" alt="A/B test results: Home chip found by 6 of 6 with ease 4.5, Library chip used by 0 of 6 with ease 3.3" loading="lazy" /></div><figcaption>A/B test: Version A (Home) beat Version B (Library), preferred 4 to 2</figcaption></figure>
+          <p class="note">Small samples, different people per round, and a moderated vs. unmoderated mix: I treat these as strong early signals, not statistics.</p>
+        </div>
+      </section>
+      <section class="step">
+        <div class="step__side"><p class="step__num">06<small>OUTCOME</small></p><div class="pixfield" data-field data-soft aria-hidden="true"></div></div>
+        <div>
+          <h2>What testing changed</h2>
+          <ul class="cs-list"><li><strong>“Clear cache · 3 GB” became one clear button.</strong> Round 1 had a 28.6% misclick rate on that task; putting the size in the label and stacking the buttons fixed most misses.</li><li><strong>The outage banner was reworded</strong> to say plainly that Spotify is down and your Wi-Fi and phone are fine. Naming the cause went from 1 of 3 to 3 of 3.</li><li><strong>Stats moved to Home only.</strong> The unused Library chip was removed.</li><li><strong>Private session moved to Profile</strong>, where 2 of 4 tree-test participants looked for it.</li></ul>
+          <p><strong>What I learned:</strong> the biggest wins came from moving things to where people already look and from honest error copy, not from new features. Next, I'd test the outage flow during a real slowdown and measure whether clear errors reduce force-closes.</p>
+        </div>
+      </section>
+
+      <nav class="nextnav" aria-label="Project navigation">
+        <a href="index.html#work">← ALL WORK</a>
+        <a href="case-spring.html">NEXT →</a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <span>© 2026 Sage Guzman</span>
+    <span class="pixel">built by hand · github pages</span>
+    <a href="#">back to top ↑</a>
+  </footer>
+  <script src="main.js?v=9"></script>
+</body>
+</html>

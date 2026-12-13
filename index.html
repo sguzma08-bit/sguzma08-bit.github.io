@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Silkscreen&family=DotGothic16&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=8" />
+  <link rel="stylesheet" href="style.css?v=9" />
 </head>
 <body>
   <a class="skip" href="#work">Skip to work</a>
@@ -28,11 +28,9 @@
     <!-- ========== HERO: pixel field with cut-out blocks ========== -->
     <section class="hero field" data-field data-density="low" data-bits aria-label="Introduction">
       <h1 class="hero__name" aria-label="Sage Guzman">
-        <span class="hero__line" aria-hidden="true"><svg class="pix" viewBox="0 0 5 7" aria-hidden="true"><rect x="1.06" y="0.06" width="0.88" height="0.88"/><rect x="2.06" y="0.06" width="0.88" height="0.88"/><rect x="3.06" y="0.06" width="0.88" height="0.88"/><rect x="0.06" y="1.06" width="0.88" height="0.88"/><rect x="4.06" y="1.06" width="0.88" height="0.88"/><rect x="0.06" y="2.06" width="0.88" height="0.88"/><rect x="1.06" y="3.06" width="0.88" height="0.88"/><rect x="2.06" y="3.06" width="0.88" height="0.88"/><rect x="3.06" y="3.06" width="0.88" height="0.88"/><rect x="4.06" y="4.06" width="0.88" height="0.88"/><rect x="0.06" y="5.06" width="0.88" height="0.88"/><rect x="4.06" y="5.06" width="0.88" height="0.88"/><rect x="1.06" y="6.06" width="0.88" height="0.88"/><rect x="2.06" y="6.06" width="0.88" height="0.88"/><rect x="3.06" y="6.06" width="0.88" height="0.88"/></svg>AGE</span>
+        <span class="hero__line" aria-hidden="true">SAGE</span>
         <span class="hero__line" aria-hidden="true">GUZMAN.</span>
       </h1>
-
-      <p class="block block--label">11.22</p>
 
       <div class="block block--role corner-tl">
         <p class="giant giant--sm">UX/UI<br />DESIGNER.</p>
@@ -41,7 +39,7 @@
       <p class="block block--year">2026</p>
 
       <div class="block block--intro corner-tr">
-        <p>UX/UI designer and master's student who turns messy problems into clear, usable interfaces, backed by research, tested with real users, and polished down to the pixel. I also build games in Unity, and graphic design is where I started.</p>
+        <p>UX/UI designer and M.F.A. student who turns messy problems into clear, usable interfaces, backed by research, tested with real users, and polished down to the pixel. I came to UX from graphic design, and I also build games in Unity.</p>
         <p class="pixel tick">&gt; open to UX/UI internships &amp; full-time roles</p>
       </div>
 
@@ -65,25 +63,30 @@
         </div>
 
         <ul class="grid" id="grid">
-          <!-- ===== COPY ONE <li> PER PROJECT =====
-               data-cat: ux | games | graphic
-               To use your image, replace the <div class="ph ..."> with:
-               <img src="your-image.jpg" alt="Short description">
-          -->
+          <!-- One <li> per project. data-cat: ux | games | graphic. data-more = only shown under its own filter -->
           <li class="card card--big" data-cat="ux">
-            <a href="case-study.html">
-              <div class="sel"><span class="sel__tag">#UX.01</span><div class="ph ph--dither"></div></div>
+            <a href="case-spotify.html">
+              <div class="sel"><span class="sel__tag">#UX.01</span><img src="spotify-connection-check.jpg" alt="Spotify research slide with a redesigned connection-check screen" loading="lazy" /></div>
               <div class="card__txt">
-                <h3>Project Name: Mobile App</h3>
-                <p>One line on the problem and your impact. "Redesigned onboarding, cutting drop‑off by 30%."</p>
-                <p class="meta"><span>Research · Figma · Prototyping</span><span>2026</span></p>
+                <h3>Spotify: Make Hidden Features Visible</h3>
+                <p>Research and redesign of Spotify's hardest-to-find features. Data Saver went from 2 of 5 testers finding it to 5 of 5.</p>
+                <p class="meta"><span>Interviews · Usability testing · Maze · Figma</span><span>2026</span></p>
               </div>
             </a>
           </li>
-
+          <li class="card" data-cat="ux">
+            <a href="case-spring.html">
+              <div class="sel"><span class="sel__tag">#UX.02</span><img src="spring-home-hero.jpg" alt="Spring Environmental homepage redesign" loading="lazy" /></div>
+              <div class="card__txt">
+                <h3>Spring Environmental Website</h3>
+                <p>Redesign for a safety-training firm: one contact form instead of six, and class dates you can register for in one tap.</p>
+                <p class="meta"><span>Figma · Components · Responsive</span><span>2026</span></p>
+              </div>
+            </a>
+          </li>
           <li class="card" data-cat="games">
             <a href="case-study.html">
-              <div class="sel"><span class="sel__tag">#GAME.02</span><div class="ph ph--checker"></div></div>
+              <div class="sel"><span class="sel__tag">#GAME.01</span><div class="ph ph--checker"></div></div>
               <div class="card__txt">
                 <h3>Game Title</h3>
                 <p>Genre, your role, playable on itch.io.</p>
@@ -91,51 +94,162 @@
               </div>
             </a>
           </li>
-
-          <li class="card" data-cat="ux">
-            <a href="case-study.html">
-              <div class="sel"><span class="sel__tag">#UX.03</span><div class="ph ph--grid"></div></div>
-              <div class="card__txt">
-                <h3>Dashboard Redesign</h3>
-                <p>Short hook about what you solved.</p>
-                <p class="meta"><span>Usability testing</span><span>2025</span></p>
-              </div>
-            </a>
-          </li>
-
           <li class="card" data-cat="games">
             <a href="case-study.html">
-              <div class="sel"><span class="sel__tag">#GAME.04</span><div class="ph ph--scan"></div></div>
+              <div class="sel"><span class="sel__tag">#GAME.02</span><div class="ph ph--scan"></div></div>
               <div class="card__txt">
                 <h3>Game Jam Entry</h3>
-                <p>48‑hour jam: what you built and learned.</p>
-                <p class="meta"><span>Level design</span><span>2025</span></p>
+                <p>48-hour jam: what you built and learned.</p>
+                <p class="meta"><span>Level design</span><span>2026</span></p>
               </div>
             </a>
           </li>
-
-          <li class="card" data-cat="graphic">
-            <a href="case-study.html">
-              <div class="sel"><span class="sel__tag">#GFX.05</span><div class="ph ph--dots"></div></div>
+          <li class="card card--gfx" data-cat="graphic">
+            <a href="https://morgaansage.myportfolio.com/professional-work-examples" target="_blank" rel="noopener">
+              <div class="sel"><span class="sel__tag">#GFX.01 ↗</span><img src="https://cdn.myportfolio.com/0b62748e-db0c-4665-ab79-ec2917acacf2/f688c19e-2d7d-4c2f-aa07-9e9239808742_carw_4x3x1280.png?h=5689a0027ae50b15847780c0a547088d" alt="Career Center, Stony Brook University" loading="lazy" /></div>
               <div class="card__txt">
-                <h3>Brand Identity</h3>
-                <p>Logo, type system, applications.</p>
-                <p class="meta"><span>Illustrator</span><span>2023</span></p>
+                <h3>Career Center, Stony Brook University</h3>
+                <p class="meta"><span>Print · Digital · Brand systems</span><span>2024</span></p>
               </div>
             </a>
           </li>
-
-          <li class="card" data-cat="graphic">
-            <a href="case-study.html">
-              <div class="sel"><span class="sel__tag">#GFX.06</span><div class="ph ph--stripes"></div></div>
+          <li class="card card--gfx" data-cat="graphic">
+            <a href="https://morgaansage.myportfolio.com/bookmovie-posters-and-covers" target="_blank" rel="noopener">
+              <div class="sel"><span class="sel__tag">#GFX.02 ↗</span><img src="https://cdn.myportfolio.com/0b62748e-db0c-4665-ab79-ec2917acacf2/f97a4418-2e29-4723-a84a-2a7d7fc88dd0_rwc_0x523x1920x1440x1280.jpg?h=f8327e3a7f31438d5a9c761d7aba8e12" alt="Posters, Merchandise &amp; Covers" loading="lazy" /></div>
               <div class="card__txt">
-                <h3>Poster Series</h3>
-                <p>Experimental typography and layout.</p>
-                <p class="meta"><span>Print</span><span>2022</span></p>
+                <h3>Posters, Merchandise &amp; Covers</h3>
+                <p class="meta"><span>Illustrator · Photoshop</span><span>2024</span></p>
+              </div>
+            </a>
+          </li>
+          <li class="card card--gfx" data-cat="graphic">
+            <a href="https://morgaansage.myportfolio.com/large-booklet-design" target="_blank" rel="noopener">
+              <div class="sel"><span class="sel__tag">#GFX.03 ↗</span><img src="https://cdn.myportfolio.com/0b62748e-db0c-4665-ab79-ec2917acacf2/c7f37720-6c8a-4fd7-ba32-2743c7f074fc_carw_4x3x1280.png?h=574387c5d3cef777ea87eea7b26e0df9" alt="Large Booklet Design" loading="lazy" /></div>
+              <div class="card__txt">
+                <h3>Large Booklet Design</h3>
+                <p class="meta"><span>InDesign · Layout</span><span>2024</span></p>
+              </div>
+            </a>
+          </li>
+          <li class="card card--gfx" data-cat="graphic" data-more>
+            <a href="https://morgaansage.myportfolio.com/social-media-posts" target="_blank" rel="noopener">
+              <div class="sel"><span class="sel__tag">#GFX.04 ↗</span><img src="https://cdn.myportfolio.com/0b62748e-db0c-4665-ab79-ec2917acacf2/d5d25b86-da9a-43d5-929d-542dae32742e_carw_4x3x1280.jpg?h=f2b17482f209482194fc902e3afd4a04" alt="Product Mockups &amp; Social Posts" loading="lazy" /></div>
+              <div class="card__txt">
+                <h3>Product Mockups &amp; Social Posts</h3>
+                <p class="meta"><span>Photoshop · Social</span><span>2025</span></p>
+              </div>
+            </a>
+          </li>
+          <li class="card card--gfx" data-cat="graphic" data-more>
+            <a href="https://morgaansage.myportfolio.com/mock-ups" target="_blank" rel="noopener">
+              <div class="sel"><span class="sel__tag">#GFX.05 ↗</span><img src="https://cdn.myportfolio.com/0b62748e-db0c-4665-ab79-ec2917acacf2/40b02856-c459-47e6-af21-ba520b73d8db_carw_4x3x1280.jpg?h=ce6358247da33bfeeda8a970aa4c857c" alt="Page Layouts &amp; Promotional Materials" loading="lazy" /></div>
+              <div class="card__txt">
+                <h3>Page Layouts &amp; Promotional Materials</h3>
+                <p class="meta"><span>InDesign · Print</span><span>2024</span></p>
+              </div>
+            </a>
+          </li>
+          <li class="card card--gfx" data-cat="graphic" data-more>
+            <a href="https://morgaansage.myportfolio.com/photosphoto-editing" target="_blank" rel="noopener">
+              <div class="sel"><span class="sel__tag">#GFX.06 ↗</span><img src="https://cdn.myportfolio.com/0b62748e-db0c-4665-ab79-ec2917acacf2/79c7a38b-f260-4d1b-93a6-941e5ec546c3_carw_4x3x1280.jpg?h=3dc4a28620a571bfe6af98a0f98d189f" alt="Photography &amp; Photo Editing" loading="lazy" /></div>
+              <div class="card__txt">
+                <h3>Photography &amp; Photo Editing</h3>
+                <p class="meta"><span>Photoshop · Retouching</span><span>2025</span></p>
+              </div>
+            </a>
+          </li>
+          <li class="card card--gfx" data-cat="graphic" data-more>
+            <a href="https://morgaansage.myportfolio.com/small-booklet-design" target="_blank" rel="noopener">
+              <div class="sel"><span class="sel__tag">#GFX.07 ↗</span><img src="https://cdn.myportfolio.com/0b62748e-db0c-4665-ab79-ec2917acacf2/40589329-41de-4d11-a724-a9b3659a554a_carw_4x3x1280.jpg?h=fdea249711df5a139056f74f71b6b652" alt="Small Booklet Design" loading="lazy" /></div>
+              <div class="card__txt">
+                <h3>Small Booklet Design</h3>
+                <p class="meta"><span>InDesign · Layout</span><span>2024</span></p>
+              </div>
+            </a>
+          </li>
+          <li class="card card--gfx" data-cat="graphic" data-more>
+            <a href="https://morgaansage.myportfolio.com/mockups-mangagraphic-novels" target="_blank" rel="noopener">
+              <div class="sel"><span class="sel__tag">#GFX.08 ↗</span><img src="https://cdn.myportfolio.com/0b62748e-db0c-4665-ab79-ec2917acacf2/b2f9d1ac-d977-4255-acc0-8ab8511cee6a_carw_4x3x1280.jpg?h=5244f8c1def03c786139e40203d1643d" alt="Manga &amp; Graphic Novel Mockups" loading="lazy" /></div>
+              <div class="card__txt">
+                <h3>Manga &amp; Graphic Novel Mockups</h3>
+                <p class="meta"><span>Photoshop · Mockups</span><span>2024</span></p>
+              </div>
+            </a>
+          </li>
+          <li class="card card--gfx" data-cat="graphic" data-more>
+            <a href="https://morgaansage.myportfolio.com/honkai-star-rail-series" target="_blank" rel="noopener">
+              <div class="sel"><span class="sel__tag">#GFX.09 ↗</span><img src="https://cdn.myportfolio.com/0b62748e-db0c-4665-ab79-ec2917acacf2/f6308db2-37f6-4cc8-b792-adad23106d11_carw_4x3x1280.png?h=0694e3dad45569be0463cd0810efa6e7" alt="Honkai: Star Rail Poster Series" loading="lazy" /></div>
+              <div class="card__txt">
+                <h3>Honkai: Star Rail Poster Series</h3>
+                <p class="meta"><span>Fan posters · Photoshop</span><span>2024</span></p>
+              </div>
+            </a>
+          </li>
+          <li class="card card--gfx" data-cat="graphic" data-more>
+            <a href="https://morgaansage.myportfolio.com/character-posters-misc" target="_blank" rel="noopener">
+              <div class="sel"><span class="sel__tag">#GFX.10 ↗</span><img src="https://cdn.myportfolio.com/0b62748e-db0c-4665-ab79-ec2917acacf2/770fea03-dfb1-4b37-b462-4907a70cf680_carw_4x3x1280.jpg?h=e320593e30d22a07fb8813e2225585eb" alt="Character &amp; Celebrity Posters" loading="lazy" /></div>
+              <div class="card__txt">
+                <h3>Character &amp; Celebrity Posters</h3>
+                <p class="meta"><span>Posters · Photoshop</span><span>2024</span></p>
+              </div>
+            </a>
+          </li>
+          <li class="card card--gfx" data-cat="graphic" data-more>
+            <a href="https://morgaansage.myportfolio.com/text-based-pagesposter" target="_blank" rel="noopener">
+              <div class="sel"><span class="sel__tag">#GFX.11 ↗</span><img src="https://cdn.myportfolio.com/0b62748e-db0c-4665-ab79-ec2917acacf2/50070180-81a8-401b-a052-ae5fcc2445b6_carw_4x3x1280.jpg?h=e6c6a9755ab6288219042164939ab238" alt="Text-Based Pages &amp; Poster" loading="lazy" /></div>
+              <div class="card__txt">
+                <h3>Text-Based Pages &amp; Poster</h3>
+                <p class="meta"><span>Typography</span><span>2024</span></p>
+              </div>
+            </a>
+          </li>
+          <li class="card card--gfx" data-cat="graphic" data-more>
+            <a href="https://morgaansage.myportfolio.com/text-examples" target="_blank" rel="noopener">
+              <div class="sel"><span class="sel__tag">#GFX.12 ↗</span><img src="https://cdn.myportfolio.com/0b62748e-db0c-4665-ab79-ec2917acacf2/9d8a9708-c9fd-49cb-b4f9-ca2af3a5be05_carw_4x3x1280.png?h=c13fc14811387a2d74c9eeb672ad54ae" alt="Type Studies" loading="lazy" /></div>
+              <div class="card__txt">
+                <h3>Type Studies</h3>
+                <p class="meta"><span>Typography</span><span>2024</span></p>
+              </div>
+            </a>
+          </li>
+          <li class="card card--gfx" data-cat="graphic" data-more>
+            <a href="https://morgaansage.myportfolio.com/posterpages-misc" target="_blank" rel="noopener">
+              <div class="sel"><span class="sel__tag">#GFX.13 ↗</span><img src="https://cdn.myportfolio.com/0b62748e-db0c-4665-ab79-ec2917acacf2/fc91f3ff-c3ea-43e4-97af-5276c3b2f4e9_carw_4x3x1280.jpg?h=30e5679e7a12a1b7f6ab1a78a7e01781" alt="Posters &amp; Pages, Misc." loading="lazy" /></div>
+              <div class="card__txt">
+                <h3>Posters &amp; Pages, Misc.</h3>
+                <p class="meta"><span>Layout · Posters</span><span>2024</span></p>
+              </div>
+            </a>
+          </li>
+          <li class="card card--gfx" data-cat="graphic" data-more>
+            <a href="https://morgaansage.myportfolio.com/website-coding" target="_blank" rel="noopener">
+              <div class="sel"><span class="sel__tag">#GFX.14 ↗</span><img src="https://cdn.myportfolio.com/0b62748e-db0c-4665-ab79-ec2917acacf2/fb5db35f-9236-4da1-8405-84621e386b17_carw_4x3x1280.png?h=ae5a0ef885816cf797acfab1c0933795" alt="Website Coding" loading="lazy" /></div>
+              <div class="card__txt">
+                <h3>Website Coding</h3>
+                <p class="meta"><span>HTML · CSS</span><span>2024</span></p>
+              </div>
+            </a>
+          </li>
+          <li class="card card--gfx" data-cat="graphic" data-more>
+            <a href="https://morgaansage.myportfolio.com/print-work-lino-and-plexi-etching" target="_blank" rel="noopener">
+              <div class="sel"><span class="sel__tag">#GFX.15 ↗</span><img src="https://cdn.myportfolio.com/0b62748e-db0c-4665-ab79-ec2917acacf2/31105b3d-f871-402c-bb47-c99bda2cb47f_carw_4x3x1280.jpg?h=32f76d599c5de8aac2e57b2f6a2b7e7c" alt="Printmaking: Lino &amp; Plexi Etching" loading="lazy" /></div>
+              <div class="card__txt">
+                <h3>Printmaking: Lino &amp; Plexi Etching</h3>
+                <p class="meta"><span>Printmaking</span><span>2024</span></p>
+              </div>
+            </a>
+          </li>
+          <li class="card card--gfx" data-cat="graphic" data-more>
+            <a href="https://morgaansage.myportfolio.com/ink-works" target="_blank" rel="noopener">
+              <div class="sel"><span class="sel__tag">#GFX.16 ↗</span><img src="https://cdn.myportfolio.com/0b62748e-db0c-4665-ab79-ec2917acacf2/7d643eba-e028-40c4-aba0-d498f44e2a87_carw_4x3x1280.jpg?h=0ae94194d819c4825ea124b632795ded" alt="Ink Works" loading="lazy" /></div>
+              <div class="card__txt">
+                <h3>Ink Works</h3>
+                <p class="meta"><span>Ink · Illustration</span><span>2024</span></p>
               </div>
             </a>
           </li>
         </ul>
+        <p class="grid__more"><button class="btn-more" type="button" data-show="graphic">See all 16 graphic design projects →</button></p>
       </div>
     </section>
 
@@ -152,11 +266,11 @@
         <div class="about__txt">
           <p class="pixel tick">ABOUT // ME</p>
           <h2 class="lead">Hi, I'm Sage. I design products people understand on the first try, combining a graphic designer's eye with a researcher's curiosity.</h2>
-          <p>I'm a UX/UI master's student at <strong>New York Institute of Technology</strong>. My process starts with users: interviews, journey maps and usability tests guide every decision, and I iterate in Figma until the experience feels effortless. Building games in Unity has taught me a lot about feedback, onboarding and keeping people engaged, and I bring that into every interface I design.</p>
+          <p>I'm an M.F.A. student in Graphic Design and Media Innovation at <strong>New York Institute of Technology</strong>, with a B.A. in Studio Art (Digital Media) from Stony Brook University. My process starts with users: interviews, journey maps and usability tests guide every decision, and I iterate in Figma until the experience feels effortless. Years of production design work (print, digital and photo) mean I care about the details that make a design ready to ship.</p>
 
           <dl class="skills">
-            <div><dt>Design</dt><dd>User research &amp; interviews, usability testing, personas &amp; journey mapping, information architecture, user flows, wireframing, interactive prototyping, design systems, accessibility (WCAG 2.2), interaction &amp; visual design</dd></div>
-            <div><dt>Tools</dt><dd>Figma (components, Auto Layout, variables, prototyping), FigJam, Adobe Illustrator, Photoshop, InDesign &amp; After Effects, Maze, Miro, Unity, Blender</dd></div>
+            <div><dt>Design</dt><dd>User research &amp; interviews, usability testing, A/B and tree testing, personas &amp; journey mapping, information architecture, wireframing, prototyping, design systems, typography &amp; layout, print-ready production</dd></div>
+            <div><dt>Tools</dt><dd>Figma (components, Auto Layout, prototyping), Maze, UserTesting, Adobe Photoshop, Illustrator &amp; InDesign, Affinity Suite, Blender (basic 3D), Unity</dd></div>
             <div><dt>Code</dt><dd>HTML/CSS, C# (Unity), JavaScript (basic). Comfortable handing designs off to developers</dd></div>
           </dl>
         </div>
@@ -188,6 +302,6 @@
     <a href="#">back to top ↑</a>
   </footer>
 
-  <script src="main.js?v=8"></script>
+  <script src="main.js?v=9"></script>
 </body>
 </html>
