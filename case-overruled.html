@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Overruled: A Game About the UN Security Council — Sage Guzman</title>
+  <meta name="description" content="Overruled is a browser game built in Unity: play an elected member of the UN Security Council for five days and learn how the veto works." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Silkscreen&family=DotGothic16&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=12" />
+</head>
+<body>
+  <header class="top">
+    <a class="top__name" href="index.html">sageguzman</a>
+    <nav class="top__nav" aria-label="Main">
+      <a href="index.html#work">Work</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+      <a href="resume.html">Resume</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="cs-hero field" data-field>
+      <a class="block block--back" href="index.html#work">← BACK TO WORK</a>
+      <div class="block block--title corner-br">
+        <p class="pixel tick" style="margin:0 0 10px">#GAME.03 · UNITY · PLAYABLE</p>
+        <h1 class="giant giant--sm">OVER<br />RULED.</h1>
+      </div>
+      <div class="block block--sum corner-tl">
+        <p>A narrative strategy game about the UN Security Council. You play the ambassador of a small country with an elected seat. For five days you check the facts, write the strongest text you can get passed, and vote, and you learn why fourteen YES votes can still lose to one NO. I designed, wrote and built it in Unity, and it plays right here in the browser.</p>
+        <dl class="facts">
+          <div><dt>Role</dt><dd>Game design, writing, UI &amp; development</dd></div>
+          <div><dt>Platform</dt><dd>Web browser (Unity WebGL)</dd></div>
+          <div><dt>Built with</dt><dd>Unity 6, URP, C#, TextMeshPro</dd></div>
+          <div><dt>Timeline</dt><dd>Fall 2026</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="cs wrap">
+          <figure class="shot">
+            <div class="game" data-game="overruled" data-title="Overruled" data-wasm-parts="2" data-data-parts="1" data-bytes="17533698" style="--cover:url('overruled-title.jpg')">
+              <canvas id="unity-canvas" tabindex="-1" aria-label="Overruled game"></canvas>
+              <div class="game__cover">
+                <button class="game__play" type="button">▶ PLAY OVERRULED</button>
+                <div class="game__bar" aria-hidden="true"><i></i></div>
+                <p class="game__msg">Plays right here in your browser · about 18 MB · best on desktop with a mouse</p>
+              </div>
+            </div>
+            <div class="game__under"><span>Unity WebGL build · click Play, then START</span><button type="button" data-game-fullscreen>⛶ Full screen</button></div>
+          </figure>
+      <section class="step">
+        <div class="step__side"><p class="step__num">01<small>CONCEPT</small></p></div>
+        <div>
+          <h2>Fourteen votes. One veto. Your move.</h2>
+          <p>Most people hear about Security Council vetoes in a headline and never see how they happen. I wanted players to feel the rule from the inside: you do the work, build support, get fourteen votes, and still watch the draft fail.</p>
+          <ul class="cs-list"><li><strong>You are not a superpower.</strong> Your country has an elected seat, no veto, and only its credibility to move votes.</li><li><strong>Every day has a clear structure:</strong> Crisis, Investigate, Negotiate, Vote, Council decides, Consequences. The agenda on your desk shows where you are.</li><li><strong>Three meters</strong> (Lives helped, Trust, Integrity) make the trade-offs visible.</li></ul>
+          <figure class="shot "><div class="sel sel--on sel--img"><img src="overruled-role.jpg" alt="Game screen explaining your role, the Council, your job and your limit" loading="lazy" /></div><figcaption>The role briefing: 15 seats, 5 permanent, and you can't veto</figcaption></figure>
+        </div>
+      </section>
+      <section class="step">
+        <div class="step__side"><p class="step__num">02<small>STRUCTURE</small></p></div>
+        <div>
+          <h2>One practice day, then four real cases</h2>
+          <p>Day 1 is a fictional flood in the made-up Republic of Marlo, with no veto threats, so players can learn the desk safely. Days 2 to 5 replay real Council votes: Syria (July 2023), Sudan (November 2024), Gaza (September 2025) and the Strait of Hormuz (April 2026).</p>
+          <p>A content note before the game separates <strong>what is real</strong> (the dates, the votes, how each country voted and the reasons they gave) from <strong>what is made up</strong> (your country, your choices and the practice day). It also says up front that there are no graphic images.</p>
+          <figure class="shot "><div class="sel sel--on sel--img"><img src="overruled-casefile.jpg" alt="Case file for Day 1, the fictional Republic of Marlo, with a pixel map and the draft resolution" loading="lazy" /></div><figcaption>Each day opens with a case file and the draft on the table</figcaption></figure>
+        </div>
+      </section>
+      <section class="step">
+        <div class="step__side"><p class="step__num">03<small>MECHANICS</small></p></div>
+        <div>
+          <h2>Check the facts, shape the text, cast the vote</h2>
+          <ul class="cs-list"><li><strong>Investigate.</strong> Delegates make claims, and some are spin that bends the facts. Click a claim, then click the rule in the Briefing Book that checks it. Backing spin costs you Trust.</li><li><strong>Negotiate.</strong> Drag two clause cards onto the draft. Strong words like DEMANDS help more people, but cautious members may abstain. Watering a text down to avoid a veto helps fewer people, and sometimes it still fails.</li><li><strong>Vote.</strong> Pull out the stamp bar and stamp YES, NO or ABSTAIN. On some days the phone rings: your capital decides how you vote, because ambassadors follow their government's instructions.</li></ul>
+          <figure class="shot "><div class="sel sel--on sel--img"><img src="overruled-desk.jpg" alt="The game desk: the Council seated across the top, voting rules on the left, the day's notes in the middle and the agenda on the right" loading="lazy" /></div><figcaption>The desk: the Council across the top, the Briefing Book, the day's notes and the agenda</figcaption></figure>
+          <figure class="shot "><div class="sel sel--on sel--img"><img src="overruled-vote.jpg" alt="The stamp bar slid out with YES, NO and ABSTAIN stamps" loading="lazy" /></div><figcaption>The stamp bar for casting your vote</figcaption></figure>
+        </div>
+      </section>
+      <section class="step">
+        <div class="step__side"><p class="step__num">04<small>LEARNING</small></p></div>
+        <div>
+          <h2>Teaching without lecturing</h2>
+          <p>The game explains the rules through play first and reading second. After each vote, a debrief shows what really happened, the real vote count and which rights from the Universal Declaration of Human Rights were at stake. Players who want more can open <strong>How to Play</strong>, <strong>The Real World</strong> (where the veto comes from) and <strong>Sources</strong> from the main menu.</p>
+          <figure class="shot "><div class="sel sel--on sel--img"><img src="overruled-howto.jpg" alt="How to Play screen explaining the desk, the Briefing Book, the agenda and the meters" loading="lazy" /></div><figcaption>A four-page How to Play guide, with a picture of the desk</figcaption></figure>
+          <figure class="shot "><div class="sel sel--on sel--img"><img src="overruled-realworld.jpg" alt="The Real World screen explaining Article 27 of the UN Charter and where the veto comes from" loading="lazy" /></div><figcaption>The Real World: where the veto comes from</figcaption></figure>
+        </div>
+      </section>
+      <section class="step">
+        <div class="step__side"><p class="step__num">05<small>UI</small></p></div>
+        <div>
+          <h2>A desk you can read at a glance</h2>
+          <ul class="cs-list"><li>Pixel-art Council chamber with every seat and flag visible, so you always know who can veto.</li><li>Paper case files and a typewriter font for documents; a clear sans for buttons and labels.</li><li>A scrolling news ticker and the agenda keep players oriented without extra instructions.</li><li>Stamp, typing, phone and static sound effects give each action feedback.</li></ul>
+        </div>
+      </section>
+      <section class="step">
+        <div class="step__side"><p class="step__num">06<small>NEXT</small></p></div>
+        <div>
+          <h2>What I'd do next</h2>
+          <ul class="cs-list"><li>Playtest with students to see whether they can explain the veto after one playthrough.</li><li>Check type size and contrast on smaller laptop screens.</li><li>Add keyboard controls so the game is playable without a mouse.</li></ul>
+        </div>
+      </section>
+
+      <nav class="nextnav" aria-label="Project navigation">
+        <a href="index.html#work">← ALL WORK</a>
+        <a href="case-spotify.html">NEXT →</a>
+      </nav>
+    </div>
+    <div class="bits-layer" data-bits data-bits-page aria-hidden="true"></div>
+  </main>
+
+  <footer class="foot">
+    <span>© 2026 Sage Guzman</span>
+    <span class="pixel">built by hand · github pages</span>
+    <a href="#">back to top ↑</a>
+  </footer>
+  <script src="main.js?v=12"></script>
+  <script src="unity-embed.js?v=13"></script>
+</body>
+</html>

@@ -39,3 +39,14 @@ Tip: export images as `.jpg`/`.webp` around 1600px wide so the site stays fast.
 - vr-medbay-scene.jpg
 - vr-task-hierarchy.jpg
 - vr-hand-grab-pose.jpg
+- case-overruled.html
+- unity-embed.js (plays both games)
+- overruled.loader.js
+- overruled.framework.js
+- overruled.data.gz.part0
+- overruled.wasm.gz.part0, overruled.wasm.gz.part1
+- overruled-*.jpg (7 screenshots)
+- kiosk.loader.js, kiosk.framework.js
+- kiosk.wasm.gz.part0, kiosk.wasm.gz.part1
+- kiosk.data.gz.part0 to kiosk.data.gz.part2
+- kiosk-home.jpg, kiosk-leon.jpg, kiosk-ethan.jpg

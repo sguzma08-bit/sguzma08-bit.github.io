@@ -29,10 +29,10 @@
         <h1 class="giant giant--sm">HORROR<br />ARCHIVE<br />KIOSK.</h1>
       </div>
       <div class="block block--sum corner-tl">
-        <p>A touchscreen museum kiosk for an exhibit called “Evolution of the Survival Horror Protagonist.” Visitors tap through character files for three Resident Evil leads. I designed the visitor journey and a reusable layout system, and built the screens and transitions in Unity.</p>
+        <p>A touchscreen museum kiosk for an exhibit on the evolution of the survival-horror protagonist. Styled as an in-world Umbrella Corporation terminal, it lets visitors open a character file for Leon S. Kennedy, Chris Redfield or Ethan Winters with a single tap. I designed the visitor flow and the interface and built it in Unity, and you can try it right here.</p>
         <dl class="facts">
           <div><dt>Role</dt><dd>UX/UI designer &amp; developer</dd></div>
-          <div><dt>Platform</dt><dd>Standalone touchscreen, 1920 × 1080</dd></div>
+          <div><dt>Platform</dt><dd>Touchscreen kiosk · also runs on the web</dd></div>
           <div><dt>Built with</dt><dd>Unity, uGUI, TextMeshPro, C#</dd></div>
           <div><dt>Timeline</dt><dd>Fall 2026</dd></div>
         </dl>
@@ -41,61 +41,63 @@
 
     <div class="cs wrap">
           <figure class="shot">
-            <div class="kiosk" aria-label="Diagram of the kiosk layout">
-              <div class="kiosk__screen kiosk__screen--attract">
-                <p class="kiosk__title">SURVIVAL HORROR<br />ARCHIVE</p>
-                <p class="kiosk__cta">TOUCH TO BEGIN</p>
-              </div>
-              <div class="kiosk__screen kiosk__screen--dossier">
-                <div class="kiosk__side">
-                  <p class="kiosk__label">ARCHIVE</p>
-                  <span class="kiosk__btn is-on">LEON</span><span class="kiosk__btn">CHRIS</span><span class="kiosk__btn">ETHAN</span>
-                  <span class="kiosk__btn kiosk__btn--home">HOME</span>
-                </div>
-                <div class="kiosk__file">
-                  <p class="kiosk__name">CHARACTER FILE</p>
-                  <p class="kiosk__data">&gt; STATUS: ACTIVE<br />&gt; FIRST APPEARANCE: —<br />&gt; ROLE: —</p>
-                </div>
-                <div class="kiosk__hero"><span>hero art</span></div>
+            <div class="game" data-game="kiosk" data-title="Survival Horror Archive" data-wasm-parts="2" data-data-parts="3" data-bytes="32963099" style="--cover:url('kiosk-home.jpg')">
+              <canvas id="unity-canvas" tabindex="-1" aria-label="Survival Horror Archive kiosk"></canvas>
+              <div class="game__cover">
+                <button class="game__play" type="button">▶ TRY THE KIOSK</button>
+                <div class="game__bar" aria-hidden="true"><i></i></div>
+                <p class="game__msg">Runs right here in your browser · about 33 MB · best on desktop</p>
               </div>
             </div>
-            <figcaption>Layout diagram: attract screen (left) and character file (right): sidebar, data column, large art column</figcaption>
+            <div class="game__under"><span>Unity WebGL build · click to tap, just like the touchscreen</span><button type="button" data-game-fullscreen>⛶ Full screen</button></div>
           </figure>
       <section class="step">
         <div class="step__side"><p class="step__num">01<small>CONTEXT</small></p></div>
         <div>
           <h2>Designed for strangers at a kiosk</h2>
           <p>A museum or trade-show kiosk has no onboarding, no login and no second chances. Visitors walk up, tap, and leave. The audience is museum visitors, convention attendees and design historians, many using it for under a minute.</p>
-          <ul class="cs-list"><li><strong>Big touch targets</strong> that work from a standing position.</li><li><strong>Always a way home</strong>, so the next visitor never inherits someone else's screen.</li><li><strong>One clear entry point</strong> that invites a touch from across the room.</li></ul>
+          <ul class="cs-list"><li><strong>Big touch targets</strong> that work from a standing position.</li><li><strong>No dead ends:</strong> the file icons never leave the screen, so a visitor can't get stuck.</li><li><strong>One clear entry point</strong> that invites a touch from across the room.</li></ul>
         </div>
       </section>
       <section class="step">
         <div class="step__side"><p class="step__num">02<small>JOURNEY</small></p></div>
         <div>
-          <h2>A five-step loop that resets itself</h2>
-          <ul class="cs-list"><li><strong>Attract state.</strong> The app opens on a bold “SURVIVAL HORROR ARCHIVE” title with a clear “Touch to Begin” prompt.</li><li><strong>Navigation hub.</strong> A persistent left sidebar with three oversized buttons, one per character.</li><li><strong>Exploration.</strong> Tapping a character loads their file with a quick 0.25 s fade, loading in the background so the screen never freezes.</li><li><strong>Character file.</strong> An asymmetric layout: structured data on the left, a large art panel on the right.</li><li><strong>Return path.</strong> A permanent HOME button loops back to the start and resets the kiosk for the next visitor.</li></ul>
+          <h2>From idle to a full file in one tap</h2>
+          <ul class="cs-list"><li><strong>Idle state.</strong> The terminal shows SYSTEM STATUS: IDLE and “Awaiting data deck input,” with three file icons under SELECT ARCHIVE ENTRY FILE. There's only one thing to do, so there's nothing to explain.</li><li><strong>One tap per character.</strong> Each file opens a dossier: the character's name in large type, a subtitle and a terminal log that types itself out line by line.</li><li><strong>Switch any time.</strong> The file icons stay on screen, so a visitor can jump between Leon, Chris and Ethan without going back.</li></ul>
+          <figure class="shot">
+            <div class="sel sel--on sel--img"><img src="kiosk-home.jpg" alt="Kiosk idle screen: an Umbrella Corp. network window with three archive file icons" loading="lazy" /></div>
+            <figcaption>Idle: one clear action, three files</figcaption>
+          </figure>
         </div>
       </section>
-      <section class="step">
-        <div class="step__side"><p class="step__num">03<small>SYSTEM</small></p></div>
+<section class="step">
+        <div class="step__side"><p class="step__num">03<small>STYLE</small></p></div>
         <div>
-          <h2>One layout, reused everywhere</h2>
-          <p>I built the frame once, with the canvas scaled to a 1920 × 1080 reference, a sidebar locked to 350 px wide, and spacing handled by layout groups. I saved it as a prefab and reused it on every character screen. Adding a new character means duplicating a scene and dropping in content, not rebuilding the UI.</p>
-          <p>A single scene controller script handles every button: it fades to black, loads the next screen in the background, and fades back in. The buttons are wired in the Inspector, so the flow can be changed without touching code.</p>
+          <h2>An interface that belongs to the world</h2>
+          <p>Instead of a neutral museum UI, the kiosk pretends to be a computer from inside the games. That makes the exhibit feel like part of the story while the layout stays plain and readable.</p>
+          <ul class="cs-list"><li><strong>Retro OS window</strong> with a title bar, sunken panels and pixel file icons.</li><li><strong>A live clock and status lines</strong> (host node, firewall, network link) that make the terminal feel switched on.</li><li><strong>Typed-out logs</strong> that reward a visitor for lingering, without blocking the next tap.</li><li><strong>A 1920 × 1080 layout</strong> built in Unity with TextMeshPro, so type stays sharp on a large screen.</li></ul>
+          <figure class="shot">
+            <div class="sel sel--on sel--img"><img src="kiosk-leon.jpg" alt="Leon S. Kennedy dossier on the kiosk, with a typed terminal log" loading="lazy" /></div>
+            <figcaption>A character file, with the log typing itself out</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="sel sel--on sel--img"><img src="kiosk-ethan.jpg" alt="Ethan Winters dossier on the kiosk" loading="lazy" /></div>
+            <figcaption>Switching to another file without leaving the screen</figcaption>
+          </figure>
         </div>
       </section>
       <section class="step">
         <div class="step__side"><p class="step__num">04<small>NEXT</small></p></div>
         <div>
           <h2>What I'd do next</h2>
-          <ul class="cs-list"><li>Add an idle timeout that returns to the attract screen automatically if nobody touches it.</li><li>Test at a real standing height and distance, and check type size and contrast for a dark exhibit hall.</li><li>Add more characters to show how the layout system scales.</li></ul>
+          <ul class="cs-list"><li>Add an idle timeout that clears the file and returns to the idle screen if nobody touches it.</li><li>Test at a real standing height and distance, and check type size and contrast for a dark exhibit hall.</li><li>Make sure long subtitles fit their box at every length, and add more characters.</li></ul>
           <p class="note">Student fan project for a class; not affiliated with Capcom. Character names are used for an educational exhibit concept.</p>
         </div>
       </section>
 
       <nav class="nextnav" aria-label="Project navigation">
         <a href="index.html#work">← ALL WORK</a>
-        <a href="case-spotify.html">NEXT →</a>
+        <a href="case-overruled.html">NEXT →</a>
       </nav>
     </div>
     <div class="bits-layer" data-bits data-bits-page aria-hidden="true"></div>
@@ -107,5 +109,6 @@
     <a href="#">back to top ↑</a>
   </footer>
   <script src="main.js?v=12"></script>
+  <script src="unity-embed.js?v=13"></script>
 </body>
 </html>
