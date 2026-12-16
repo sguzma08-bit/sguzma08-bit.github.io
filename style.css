@@ -702,3 +702,6 @@ html.motion-off .portrait, html.motion-off .portrait__scan, html.motion-off .por
 
 /* title boxes hug their title (no big empty space on the right) */
 .cs-hero .block--title { justify-self: start; width: fit-content; max-width: 100%; padding-right: clamp(28px, 4vw, 56px); box-sizing: border-box; }
+
+/* About photo: a little smaller */
+.about__photo .portrait { max-width: 360px; }
