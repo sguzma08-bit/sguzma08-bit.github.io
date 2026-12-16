@@ -8,13 +8,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Silkscreen&family=DotGothic16&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=12" />
+  <link rel="stylesheet" href="style.css?v=15" />
 </head>
 <body>
   <header class="top">
     <a class="top__name" href="index.html">sageguzman</a>
     <nav class="top__nav" aria-label="Main">
       <a href="index.html#work">Work</a>
+      <a href="index.html#posters">Posters</a>
       <a href="index.html#about">About</a>
       <a href="index.html#contact">Contact</a>
       <a href="resume.html">Resume</a>
@@ -32,7 +33,7 @@
         <p>Spotify plays music well, but its data, storage and stats features are hard to find, and when the app fails it rarely says why. I researched where listeners get stuck, redesigned those flows inside Spotify's own design system, and tested the changes across three rounds. Finding Data Saver went from 2 of 5 testers to 5 of 5.</p>
         <dl class="facts">
           <div><dt>Role</dt><dd>UX researcher &amp; designer (solo)</dd></div>
-          <div><dt>Context</dt><dd>M.A. course · ARTI 606, AI in UX Research &amp; Analytics</dd></div>
+          <div><dt>Context</dt><dd>M.A. course · ARTI 601, UX Foundations of Human Experience Design</dd></div>
           <div><dt>Timeline</dt><dd>Fall 2026</dd></div>
           <div><dt>Tools</dt><dd>Figma, Maze, UserTesting</dd></div>
         </dl>
@@ -71,6 +72,18 @@
           <ul class="cs-list"><li><strong>Stats are buried.</strong> “Library” sounds personal, so testers looked there and in Made For You, and got lost.</li><li><strong>Silent failures.</strong> With no error message, people assumed their phone or Wi-Fi was at fault, then force-closed, cleared history or reinstalled.</li><li><strong>Data Saver is skipped.</strong> Testers scrolled past it into dense Playback menus.</li><li><strong>Mixed formats break focus.</strong> 4 of 5 interviewees use other apps for podcasts and books.</li></ul>
           <p>I then card-sorted 20 settings five ways and tree-tested the new groups to decide where each entry point should live. That became <strong>9 changes, each tied to a finding</strong>.</p>
           <figure class="shot "><div class="sel sel--on sel--img"><img src="spotify-stats-chart.jpg" alt="Bar chart: completion without getting lost by task" loading="lazy" /></div><figcaption>Usability test: completed without getting lost, by task</figcaption></figure>
+                  <figure class="shot">
+            <div class="sel sel--on sel--img"><img src="spotify-persona-maya.jpg" alt="Persona: Maya, 22, The Switcher, with goals and frustrations" loading="lazy" /></div>
+            <figcaption>Persona 1: Maya, The Switcher</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="sel sel--on sel--img"><img src="spotify-persona-dev.jpg" alt="Persona: Dev, 27, The Daily Premium Listener, with goals and frustrations" loading="lazy" /></div>
+            <figcaption>Persona 2: Dev, The Daily Premium Listener</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="sel sel--on sel--img"><img src="spotify-ia.jpg" alt="Settings information architecture today versus the redesign, with Data and storage as the first card" loading="lazy" /></div>
+            <figcaption>Settings IA, before and after: Data &amp; storage becomes one card, first</figcaption>
+          </figure>
         </div>
       </section>
       <section class="step">
@@ -101,12 +114,20 @@
           <h2>What testing changed</h2>
           <ul class="cs-list"><li><strong>“Clear cache · 3 GB” became one clear button.</strong> Round 1 had a 28.6% misclick rate on that task; putting the size in the label and stacking the buttons fixed most misses.</li><li><strong>The outage banner was reworded</strong> to say plainly that Spotify is down and your Wi-Fi and phone are fine. Naming the cause went from 1 of 3 to 3 of 3.</li><li><strong>Stats moved to Home only.</strong> The unused Library chip was removed.</li><li><strong>Private session moved to Profile</strong>, where 2 of 4 tree-test participants looked for it.</li></ul>
           <p><strong>What I learned:</strong> the biggest wins came from moving things to where people already look and from honest error copy, not from new features. Next, I'd test the outage flow during a real slowdown and measure whether clear errors reduce force-closes.</p>
+                  <figure class="shot">
+            <div class="sel sel--on sel--img"><img src="spotify-final-home.jpg" alt="Final iteration: Home with stats chip, the reworded outage banner, and the connection check" loading="lazy" /></div>
+            <figcaption>Final iteration: Home, the outage banner and the connection check</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="sel sel--on sel--img"><img src="spotify-final-settings.jpg" alt="Final iteration of Settings, Data-saving and Profile screens" loading="lazy" /></div>
+            <figcaption>Final iteration: Settings, Data-saving and Profile</figcaption>
+          </figure>
         </div>
       </section>
 
       <nav class="nextnav" aria-label="Project navigation">
         <a href="index.html#work">← ALL WORK</a>
-        <a href="case-spring.html">NEXT →</a>
+        <a href="case-aivacare.html">NEXT →</a>
       </nav>
     </div>
     <div class="bits-layer" data-bits data-bits-page aria-hidden="true"></div>
@@ -117,6 +138,6 @@
     <span class="pixel">built by hand · github pages</span>
     <a href="#">back to top ↑</a>
   </footer>
-  <script src="main.js?v=12"></script>
+  <script src="main.js?v=14"></script>
 </body>
 </html>

@@ -13,7 +13,6 @@ resume.html         ← resume page   ·  resume.pdf ← the Download PDF button
 style.css · main.js ← all styles and animation
 *.jpg               ← case study images (spotify-*, spring-*)
 ```
-Graphic design thumbnails load from your Adobe Portfolio (cdn.myportfolio.com).
 Put new images at the top level too, and reference them by name, e.g. <img src="my-app.jpg">.
 
 ## Put it online (GitHub Pages)
@@ -50,3 +49,7 @@ Tip: export images as `.jpg`/`.webp` around 1600px wide so the site stays fast.
 - kiosk.wasm.gz.part0, kiosk.wasm.gz.part1
 - kiosk.data.gz.part0 to kiosk.data.gz.part2
 - kiosk-home.jpg, kiosk-leon.jpg, kiosk-ethan.jpg
+- gfx-*.jpg and cc-*.jpg (poster wall, 21 images)
+- case-aivacare.html + aiva-*.jpg
+- spotify-persona-*.jpg, spotify-ia.jpg, spotify-final-*.jpg
+- overruled-core-loop/meters/ending/difficulty/twist/teaches/fairness.jpg

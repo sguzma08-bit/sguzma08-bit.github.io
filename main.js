@@ -347,3 +347,46 @@ document.querySelectorAll("[data-show]").forEach((b) => b.addEventListener("clic
   document.getElementById("work").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
 }));
 if (cards.length) applyFilter("all");
+
+// =========================================================
+// 7. Big titles: each line is whole words. If the longest line is wider
+//    than its box, shrink the type until it fits (never break a word).
+// =========================================================
+function fitTitles() {
+  document.querySelectorAll(".giant").forEach((h) => {
+    h.style.fontSize = "";                                   // back to the CSS size
+    const box = h.parentElement;
+    const cs = getComputedStyle(box);
+    const room = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)
+      - (parseFloat(getComputedStyle(h).paddingLeft) + parseFloat(getComputedStyle(h).paddingRight));
+    let size = parseFloat(getComputedStyle(h).fontSize), guard = 0;
+    const textWidth = () => { const r = document.createRange(); r.selectNodeContents(h); return r.getBoundingClientRect().width; };
+    while (textWidth() > room && size > 18 && guard++ < 60) { size *= 0.95; h.style.fontSize = size + "px"; }
+  });
+}
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(fitTitles);
+let fitT; window.addEventListener("resize", () => { clearTimeout(fitT); fitT = setTimeout(fitTitles, 120); });
+
+// =========================================================
+// 8. Poster wall viewer: click a poster to see it large; arrows / Esc work.
+// =========================================================
+(function () {
+  const box = document.querySelector(".lightbox");
+  if (!box || !box.showModal) return;
+  const tiles = [...document.querySelectorAll(".tile")];
+  const img = box.querySelector("img"), title = box.querySelector("figcaption b"), desc = box.querySelector("figcaption span");
+  let i = 0, opener = null;
+  function show(n) {
+    i = (n + tiles.length) % tiles.length;
+    const t = tiles[i];
+    img.src = t.dataset.full; img.alt = t.querySelector("img").alt;
+    title.textContent = t.dataset.title; desc.textContent = t.dataset.desc;
+  }
+  tiles.forEach((t, n) => t.addEventListener("click", () => { opener = t; show(n); box.showModal(); }));
+  box.querySelector(".lightbox__close").addEventListener("click", () => box.close());
+  box.querySelector(".lightbox__prev").addEventListener("click", () => show(i - 1));
+  box.querySelector(".lightbox__next").addEventListener("click", () => show(i + 1));
+  box.addEventListener("click", (e) => { if (e.target === box) box.close(); });
+  box.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") show(i - 1); if (e.key === "ArrowRight") show(i + 1); });
+  box.addEventListener("close", () => { if (opener) opener.focus(); });
+})();

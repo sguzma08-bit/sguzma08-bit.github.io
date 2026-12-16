@@ -8,13 +8,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Silkscreen&family=DotGothic16&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=12" />
+  <link rel="stylesheet" href="style.css?v=15" />
 </head>
 <body>
   <header class="top">
     <a class="top__name" href="index.html">sageguzman</a>
     <nav class="top__nav" aria-label="Main">
       <a href="index.html#work">Work</a>
+      <a href="index.html#posters">Posters</a>
       <a href="index.html#about">About</a>
       <a href="index.html#contact">Contact</a>
       <a href="resume.html">Resume</a>
@@ -26,7 +27,7 @@
       <a class="block block--back" href="index.html#work">← BACK TO WORK</a>
       <div class="block block--title corner-br">
         <p class="pixel tick" style="margin:0 0 10px">#GAME.03 · UNITY · PLAYABLE</p>
-        <h1 class="giant giant--sm">OVER<br />RULED.</h1>
+        <h1 class="giant giant--sm">OVERRULED.</h1>
       </div>
       <div class="block block--sum corner-tl">
         <p>A narrative strategy game about the UN Security Council. You play the ambassador of a small country with an elected seat. For five days you check the facts, write the strongest text you can get passed, and vote, and you learn why fourteen YES votes can still lose to one NO. I designed, wrote and built it in Unity, and it plays right here in the browser.</p>
@@ -67,6 +68,11 @@
           <p>Day 1 is a fictional flood in the made-up Republic of Marlo, with no veto threats, so players can learn the desk safely. Days 2 to 5 replay real Council votes: Syria (July 2023), Sudan (November 2024), Gaza (September 2025) and the Strait of Hormuz (April 2026).</p>
           <p>A content note before the game separates <strong>what is real</strong> (the dates, the votes, how each country voted and the reasons they gave) from <strong>what is made up</strong> (your country, your choices and the practice day). It also says up front that there are no graphic images.</p>
           <figure class="shot "><div class="sel sel--on sel--img"><img src="overruled-casefile.jpg" alt="Case file for Day 1, the fictional Republic of Marlo, with a pixel map and the draft resolution" loading="lazy" /></div><figcaption>Each day opens with a case file and the draft on the table</figcaption></figure>
+                  <p>Each day adds more spin, harder votes and more moments where the game takes control: a 13–1–1 Russian veto on Syria aid (2023), a 14–1 Russian veto on a Sudan ceasefire (2024), a 14–1 US veto on a Gaza ceasefire (2025), and an 11–2–2 Chinese and Russian veto on a watered-down Hormuz text (2026). Every vote count comes from UN press releases.</p>
+          <figure class="shot">
+            <div class="sel sel--on sel--img"><img src="overruled-difficulty.jpg" alt="Difficulty curve from Day 1 practice to Day 5 Hormuz and a reform finale" loading="lazy" /></div>
+            <figcaption>It gets harder every day</figcaption>
+          </figure>
         </div>
       </section>
       <section class="step">
@@ -76,26 +82,68 @@
           <ul class="cs-list"><li><strong>Investigate.</strong> Delegates make claims, and some are spin that bends the facts. Click a claim, then click the rule in the Briefing Book that checks it. Backing spin costs you Trust.</li><li><strong>Negotiate.</strong> Drag two clause cards onto the draft. Strong words like DEMANDS help more people, but cautious members may abstain. Watering a text down to avoid a veto helps fewer people, and sometimes it still fails.</li><li><strong>Vote.</strong> Pull out the stamp bar and stamp YES, NO or ABSTAIN. On some days the phone rings: your capital decides how you vote, because ambassadors follow their government's instructions.</li></ul>
           <figure class="shot "><div class="sel sel--on sel--img"><img src="overruled-desk.jpg" alt="The game desk: the Council seated across the top, voting rules on the left, the day's notes in the middle and the agenda on the right" loading="lazy" /></div><figcaption>The desk: the Council across the top, the Briefing Book, the day's notes and the agenda</figcaption></figure>
           <figure class="shot "><div class="sel sel--on sel--img"><img src="overruled-vote.jpg" alt="The stamp bar slid out with YES, NO and ABSTAIN stamps" loading="lazy" /></div><figcaption>The stamp bar for casting your vote</figcaption></figure>
+                  <figure class="shot">
+            <div class="sel sel--on sel--img"><img src="overruled-core-loop.jpg" alt="Core loop diagram: crisis arrives, investigate, negotiate, vote, council decides, consequences" loading="lazy" /></div>
+            <figcaption>The core loop, repeated each in-game day</figcaption>
+          </figure>
         </div>
       </section>
       <section class="step">
-        <div class="step__side"><p class="step__num">04<small>LEARNING</small></p></div>
+        <div class="step__side"><p class="step__num">04<small>SCORING</small></p></div>
+        <div>
+          <h2>Grade the choices, not the outcome</h2>
+          <p>Three meters track how you play. <strong>Lives helped</strong> counts the aid and protection your resolutions actually deliver, <strong>Trust</strong> is how delegations see you and changes future votes, and <strong>Integrity</strong> rewards catching spin and sticking to the evidence.</p>
+          <ul class="cs-list"><li><strong>History’s Verdict</strong> at the end: score = Integrity + half your Lives helped, graded A (60+) to D (under 20). A “Grade so far” meter shows it the whole game.</li><li><strong>A veto never lowers your grade.</strong> You’re scored on your choices, because the outcome isn’t yours to control.</li><li><strong>Recalled:</strong> if Integrity drops to −15 or Trust to 10, your capital calls you home and the game ends.</li><li><strong>The finale:</strong> changing the veto means amending the UN Charter (Article 108), which needs all five permanent members. Each holds a key, and one refusal keeps it locked.</li></ul>
+          <figure class="shot">
+            <div class="sel sel--on sel--img"><img src="overruled-meters.jpg" alt="The three meters, Lives helped, Trust and Integrity, with the grading formula" loading="lazy" /></div>
+            <figcaption>Three meters and the grade</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="sel sel--on sel--img"><img src="overruled-ending.jpg" alt="History’s Verdict grades A to D and the five-key finale" loading="lazy" /></div>
+            <figcaption>How the game ends: History’s Verdict and five keys</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="step">
+        <div class="step__side"><p class="step__num">05<small>TWIST</small></p></div>
+        <div>
+          <h2>Sometimes the game overrules you</h2>
+          <p>Days 1 and 2 play straight, so the twists land. Inspired by Doki Doki Literature Club, the game itself takes control at key moments, so players feel the rules instead of just reading them:</p>
+          <ul class="cs-list"><li><strong>Your capital overrules you.</strong> Obey or push back; pushing back earns Integrity, but your YES still becomes ABSTAIN.</li><li><strong>The text deletes itself.</strong> Your strongest clauses vanish as the draft is watered down.</li><li><strong>The fake-out.</strong> On Day 3 the hands go up and ADOPTED appears, then the screen glitches and the veto takes it back.</li><li><strong>The locked setting.</strong> In the finale, “Veto: ON” needs five keys.</li></ul>
+          <figure class="shot">
+            <div class="sel sel--on sel--img"><img src="overruled-twist.jpg" alt="Four ways the game overrules the player" loading="lazy" /></div>
+            <figcaption>The twist</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="step">
+        <div class="step__side"><p class="step__num">06<small>LEARNING</small></p></div>
         <div>
           <h2>Teaching without lecturing</h2>
           <p>The game explains the rules through play first and reading second. After each vote, a debrief shows what really happened, the real vote count and which rights from the Universal Declaration of Human Rights were at stake. Players who want more can open <strong>How to Play</strong>, <strong>The Real World</strong> (where the veto comes from) and <strong>Sources</strong> from the main menu.</p>
           <figure class="shot "><div class="sel sel--on sel--img"><img src="overruled-howto.jpg" alt="How to Play screen explaining the desk, the Briefing Book, the agenda and the meters" loading="lazy" /></div><figcaption>A four-page How to Play guide, with a picture of the desk</figcaption></figure>
           <figure class="shot "><div class="sel sel--on sel--img"><img src="overruled-realworld.jpg" alt="The Real World screen explaining Article 27 of the UN Charter and where the veto comes from" loading="lazy" /></div><figcaption>The Real World: where the veto comes from</figcaption></figure>
+                  <p><strong>Learning objectives.</strong> After playing, students can explain how the Council votes (9 of 15, plus the veto); name its main problems (veto paralysis, the hidden veto, watered-down texts); connect Council decisions to human rights in the UDHR; judge real vetoes using each side’s own stated reasons; and explain why reform needs all five permanent members to agree.</p>
+          <figure class="shot">
+            <div class="sel sel--on sel--img"><img src="overruled-teaches.jpg" alt="Table mapping each game feature to what it teaches and its source" loading="lazy" /></div>
+            <figcaption>How the gameplay teaches, and what each piece is based on</figcaption>
+          </figure>
+          <p><strong>Fair to every side.</strong> Every veto comes with the vetoing country’s own stated reason, from UN records, so players weigh each side and decide for themselves.</p>
+          <figure class="shot">
+            <div class="sel sel--on sel--img"><img src="overruled-fairness.jpg" alt="Each veto shown with the vetoing side’s own stated reason" loading="lazy" /></div>
+            <figcaption>Every veto, with the vetoing side’s own reason</figcaption>
+          </figure>
         </div>
       </section>
       <section class="step">
-        <div class="step__side"><p class="step__num">05<small>UI</small></p></div>
+        <div class="step__side"><p class="step__num">07<small>UI</small></p></div>
         <div>
           <h2>A desk you can read at a glance</h2>
           <ul class="cs-list"><li>Pixel-art Council chamber with every seat and flag visible, so you always know who can veto.</li><li>Paper case files and a typewriter font for documents; a clear sans for buttons and labels.</li><li>A scrolling news ticker and the agenda keep players oriented without extra instructions.</li><li>Stamp, typing, phone and static sound effects give each action feedback.</li></ul>
         </div>
       </section>
       <section class="step">
-        <div class="step__side"><p class="step__num">06<small>NEXT</small></p></div>
+        <div class="step__side"><p class="step__num">08<small>NEXT</small></p></div>
         <div>
           <h2>What I'd do next</h2>
           <ul class="cs-list"><li>Playtest with students to see whether they can explain the veto after one playthrough.</li><li>Check type size and contrast on smaller laptop screens.</li><li>Add keyboard controls so the game is playable without a mouse.</li></ul>
@@ -115,7 +163,7 @@
     <span class="pixel">built by hand · github pages</span>
     <a href="#">back to top ↑</a>
   </footer>
-  <script src="main.js?v=12"></script>
+  <script src="main.js?v=14"></script>
   <script src="unity-embed.js?v=13"></script>
 </body>
 </html>
