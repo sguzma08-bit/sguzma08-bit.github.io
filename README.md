@@ -53,3 +53,5 @@ Tip: export images as `.jpg`/`.webp` around 1600px wide so the site stays fast.
 - case-aivacare.html + aiva-*.jpg
 - spotify-persona-*.jpg, spotify-ia.jpg, spotify-final-*.jpg
 - overruled-core-loop/meters/ending/difficulty/twist/teaches/fairness.jpg
+- posters.html (poster wall page)
+- me.jpg (About photo)

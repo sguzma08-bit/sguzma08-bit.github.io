@@ -667,3 +667,38 @@ html.motion-off .tile img { transition: none; }
   .top__nav { width: 100%; justify-content: space-between; }
 }
 .posters__group, #posters { scroll-margin-top: 90px; }
+
+/* ---- poster wall: an even grid, every piece in the same-size cell ---- */
+.wall { columns: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 20px; }
+.wall li { margin: 0; }
+.tile { aspect-ratio: 3 / 4; height: 100%; background: var(--blue-soft); display: grid; place-items: center; }
+.tile img { width: 100%; height: 100%; object-fit: contain; padding: 14px; box-sizing: border-box; }
+.posters { border-top: 0; }
+.posters__back { margin: 14px 0 0; font-family: var(--pixel); font-size: 13px; }
+.posters__back a { color: var(--blue); }
+
+/* ---- About photo: a retro window with a slowly turning ultramarine/mint border ---- */
+@property --spin { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.about__photo .sel { aspect-ratio: auto; }
+.portrait { position: relative; margin: 0; padding: 4px; background: conic-gradient(from var(--spin), var(--blue), var(--mint), var(--blue-light), var(--blue), var(--mint), var(--blue)); animation: portrait-spin 8s linear infinite; box-shadow: 10px 10px 0 var(--blue); }
+@keyframes portrait-spin { to { --spin: 360deg; } }
+.portrait__bar { display: flex; align-items: center; gap: 6px; padding: 7px 10px; background: var(--night); color: var(--mint); font-family: var(--pixel); font-size: 11px; letter-spacing: .06em; }
+.portrait__bar span { margin-right: auto; }
+.portrait__bar i { width: 10px; height: 10px; border: 1px solid var(--mint); }
+.portrait__img { position: relative; overflow: hidden; background: #fff; }
+.portrait__img img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; }   /* square photo, never stretched */
+.portrait__scan { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to bottom, transparent 0, rgba(61,232,166,.0) 40%, rgba(61,232,166,.35) 50%, rgba(59,43,255,.0) 60%, transparent 100%) 0 0 / 100% 220% no-repeat;
+  mix-blend-mode: screen; animation: portrait-scan 5s ease-in-out infinite; }
+@keyframes portrait-scan { from { background-position: 0 120%; } to { background-position: 0 -120%; } }
+.portrait__img::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .18;
+  background: radial-gradient(circle, rgba(59,43,255,.9) 1px, transparent 1.4px) 0 0 / 5px 5px; mix-blend-mode: multiply; }
+.portrait__px { position: absolute; width: 22px; height: 22px; background: #fff; border: 2px solid var(--blue); animation: portrait-px 6s ease-in-out infinite; }
+.portrait__px--a { top: -12px; right: 28px; }
+.portrait__px--b { bottom: 34px; left: -14px; width: 16px; height: 16px; background: var(--mint); border-color: var(--night); animation-delay: -3s; }
+@keyframes portrait-px { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(9px, -6px); } 50% { transform: translate(0, -12px); } 75% { transform: translate(-9px, -6px); } }
+html.motion-off .portrait, html.motion-off .portrait__scan, html.motion-off .portrait__px { animation: none; }
+@media (prefers-reduced-motion: reduce) { .portrait, .portrait__scan, .portrait__px { animation: none; } }
+
+/* title boxes hug their title (no big empty space on the right) */
+.cs-hero .block--title { justify-self: start; width: fit-content; max-width: 100%; padding-right: clamp(28px, 4vw, 56px); box-sizing: border-box; }
